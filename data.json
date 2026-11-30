@@ -1,0 +1,2180 @@
+{
+"guide": [
+{
+"id": "alpha",
+"rows": [
+{
+"cells": [
+"Α ᾰ",
+"Short alpha",
+"Like the first a in aha",
+"ἀγαθός"
+],
+"clips": [
+{
+"n": "1",
+"label": "Α ᾰ",
+"old": false,
+"f": "shortaf.mp3",
+"m": "shortam.mp3"
+},
+{
+"n": "2",
+"label": "ἀγαθός",
+"old": false,
+"f": "agathosf.mp3",
+"m": "agathosm.mp3"
+}
+]
+},
+{
+"cells": [
+"ᾱ",
+"Long alpha",
+"Like the second a in aha",
+"χώρᾱ"
+],
+"clips": [
+{
+"n": "3",
+"label": "ᾱ",
+"old": false,
+"f": "longaf.mp3",
+"m": "longam.mp3"
+},
+{
+"n": "4",
+"label": "χώρᾱ",
+"old": false,
+"f": "xwraf.mp3",
+"m": "xwram.mp3"
+}
+]
+},
+{
+"cells": [
+"αι",
+"Diphthong",
+"Like the vowel in English high",
+"παιδεία"
+],
+"clips": [
+{
+"n": "5",
+"label": "αι",
+"old": false,
+"f": "aif.mp3",
+"m": "aim.mp3"
+},
+{
+"n": "6",
+"label": "παιδεία",
+"old": false,
+"f": "paideiaf.mp3",
+"m": "paideiam.mp3"
+}
+]
+},
+{
+"cells": [
+"ᾳ",
+"‘Long diphthong’",
+"Same as long alpha",
+"χώρᾳ"
+],
+"clips": [
+{
+"n": "7",
+"label": "Classical Attic",
+"old": true,
+"f": "oldAIf.mp3",
+"m": "oldAIm.mp3"
+},
+{
+"n": "3",
+"label": "ᾳ",
+"old": false,
+"f": "longaf.mp3",
+"m": "longam.mp3"
+},
+{
+"n": "4",
+"label": "χώρᾳ",
+"old": false,
+"f": "xwraf.mp3",
+"m": "xwram.mp3"
+}
+]
+},
+{
+"cells": [
+"αυ",
+"Diphthong",
+"Like the vowel in English how",
+"ἐλαύνω"
+],
+"clips": [
+{
+"n": "8",
+"label": "αυ",
+"old": false,
+"f": "auf.mp3",
+"m": "aum.mp3"
+},
+{
+"n": "9",
+"label": "ἐλαύνω",
+"old": false,
+"f": "elaunwf.mp3",
+"m": "elaunwm.mp3"
+}
+]
+}
+],
+"notes": [
+"Note on ᾳ: This is a so-called long diphthong, because it is a combination of ᾱ and ι, whereas αι combines ᾰ and ι. The recommended pronunciation reflects postclassical practice. In the fifth century this was a true diphthong, but the iota part of the sound weakened during the fourth century to a glide and then disappeared. Click on the image of inscription ΑΙ to hear an approximation of the original diphthong and the weakened diphthong.",
+"The iota in the three long diphthongs is presented in most texts as a subscript under the long vowel (iota subscript: ᾳ, ῃ, ῳ), a convention developed in medieval Greek manuscripts and imitated in the typographic conventions of Greek since the Renaissance. The earlier practice was to write iota in normal position at normal size after the vowel (iota adscript: αι, ηι, ωι). (For a short time around the 12th century some scribes wrote a slightly smaller iota just to the right of the vowel and slightly lowered.) In some modern editions you will see iota adscript, and in the case of αι vs. ᾱι you will need to pay close attention to context and/or accentuation to determine which sound is intended (since the long mark shown here will not be given in a text)."
+]
+},
+{
+"id": "beta",
+"rows": [
+{
+"cells": [
+"Β β",
+"Voiced labial plosive",
+"Like English b",
+"βίος"
+],
+"clips": [
+{
+"n": "1",
+"label": "Β β",
+"old": false,
+"f": "bf.mp3",
+"m": "bm.mp3"
+},
+{
+"n": "2",
+"label": "βίος",
+"old": false,
+"f": "biosf.mp3",
+"m": "biosm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "gamma",
+"rows": [
+{
+"cells": [
+"Γ γ",
+"Voiced velar plosive",
+"Like g in English go",
+"ἀγαθός"
+],
+"clips": [
+{
+"n": "1",
+"label": "Γ γ",
+"old": false,
+"f": "gf.mp3",
+"m": "gm.mp3"
+},
+{
+"n": "2",
+"label": "ἀγαθός",
+"old": false,
+"f": "agathosf.mp3",
+"m": "agathosm.mp3"
+}
+]
+},
+{
+"cells": [
+"γγ γκ γχ",
+"Velar nasal",
+"Like the consonant group in English ink or sing)",
+"ἄγγελος"
+],
+"clips": [
+{
+"n": "3",
+"label": "γγ γκ γχ",
+"old": false,
+"f": "ngf.mp3",
+"m": "ngm.mp3"
+},
+{
+"n": "4",
+"label": "ἄγγελος",
+"old": false,
+"f": "aggelosf.mp3",
+"m": "aggelosm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "delta",
+"rows": [
+{
+"cells": [
+"Δ δ",
+"Voiced dental plosive",
+"Similar to English d, but without aspiration",
+"δῶρον"
+],
+"clips": [
+{
+"n": "1",
+"label": "Δ δ",
+"old": false,
+"f": "df.mp3",
+"m": "dm.mp3"
+},
+{
+"n": "2",
+"label": "δῶρον",
+"old": false,
+"f": "dwronf.mp3",
+"m": "dwronm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "epsilon",
+"rows": [
+{
+"cells": [
+"Ε ε",
+"Short front mid vowel",
+"Like e in English pet",
+"ἄνεμος"
+],
+"clips": [
+{
+"n": "1",
+"label": "Ε ε",
+"old": false,
+"f": "epsilonf.mp3",
+"m": "epsilonm.mp3"
+},
+{
+"n": "2",
+"label": "ἄνεμος",
+"old": false,
+"f": "anemosf.mp3",
+"m": "anemosm.mp3"
+}
+]
+},
+{
+"cells": [
+"ει",
+"A digraph (two-letter symbol) representing a single sound (monophthong); a long front close-mid vowel",
+"Like the vowel of German Beet (similar to the vowel of English eight)",
+"παιδεία"
+],
+"clips": [
+{
+"n": "3",
+"label": "ει",
+"old": false,
+"f": "eif.mp3",
+"m": "eim.mp3"
+},
+{
+"n": "4",
+"label": "παιδεία",
+"old": false,
+"f": "paideiaf.mp3",
+"m": "paideiam.mp3"
+}
+]
+},
+{
+"cells": [
+"ευ",
+"A diphthong pronounced by combining ε with [u] (= oo) in one syllable",
+"Like the vowel in English feud",
+"φεύγω"
+],
+"clips": [
+{
+"n": "5",
+"label": "ευ",
+"old": false,
+"f": "euf.mp3",
+"m": "eum.mp3"
+},
+{
+"n": "6",
+"label": "φεύγω",
+"old": false,
+"f": "feugwf.mp3",
+"m": "feugwm.mp3"
+}
+]
+}
+],
+"notes": [
+"Note on ει: In classical Attic this was a single sound (monophthong) written with two letters (digraph). In some works this long vowel derived from a true diphthong, always spelled ΕΙ in the old Attic alphabet (genuine diphthong). In some other words this vowel resulted from the process of contraction (as in the infinitive ending -ειν from -εεν) or compensatory lengthening (as in aorist stem ἀγγειλ- from root ἀγγελ-, and was spelled Ε in the old Attic alphabet (spurious diphthong). The distinction between spurious and genuine is important for interpreting inscriptions and for understanding some contractions in Attic inflections."
+]
+},
+{
+"id": "zeta",
+"rows": [
+{
+"cells": [
+"Ζ ζ",
+"Double consonant",
+"Like [zd] in English wisdom",
+"τράπεζα"
+],
+"clips": [
+{
+"n": "1",
+"label": "Ζ ζ",
+"old": false,
+"f": "zf.mp3",
+"m": "zm.mp3"
+},
+{
+"n": "2",
+"label": "τράπεζα",
+"old": false,
+"f": "trapezaf.mp3",
+"m": "trapezam.mp3"
+}
+]
+}
+],
+"notes": [
+"From about 350 B.C.E. on, ζ came to be pronounced as a single fricative, [z] as in English doze or rose, and you will often hear it pronounced that way."
+]
+},
+{
+"id": "eta",
+"rows": [
+{
+"cells": [
+"Η η",
+"Long open vowel",
+"Like ê in French tête",
+"ἥλιος"
+],
+"clips": [
+{
+"n": "1",
+"label": "Η η",
+"old": false,
+"f": "etaf.mp3",
+"m": "etam.mp3"
+},
+{
+"n": "2",
+"label": "ἥλιος",
+"old": false,
+"f": "heliosf.mp3",
+"m": "heliosm.mp3"
+}
+]
+},
+{
+"cells": [
+"ῃ",
+"‘Long diphthong’",
+"Same as plain eta",
+"τιμῇ"
+],
+"clips": [
+{
+"n": "3",
+"label": "Classical Attic",
+"old": true,
+"f": "oldHIf.mp3",
+"m": "oldHIm.mp3"
+},
+{
+"n": "1",
+"label": "ῃ",
+"old": false,
+"f": "etaf.mp3",
+"m": "etam.mp3"
+},
+{
+"n": "4",
+"label": "τιμῇ",
+"old": false,
+"f": "timhf.mp3",
+"m": "timhm.mp3"
+}
+]
+},
+{
+"cells": [
+"ηυ",
+"Diphthong combining η with [u] (= oo) in one syllable",
+"Similar to ευ, like the vowel in English feud",
+"ηὗρον"
+],
+"clips": [
+{
+"n": "5",
+"label": "ηυ",
+"old": false,
+"f": "huf.mp3",
+"m": "hum.mp3"
+},
+{
+"n": "6",
+"label": "ηὗρον",
+"old": false,
+"f": "huronf.mp3",
+"m": "huronm.mp3"
+}
+]
+}
+],
+"notes": [
+"Note on ῃ: This is a so-called long diphthong, because it is a combination of long vowel η and ι. The recommended pronunciation reflects postclassical practice. In the fifth century this was a true diphthong, but the iota part of the sound weakened during the fourth century to a glide and then disappeared. Click on the image of inscription ΗΙ to hear an approximation of the original diphthong and the weakened diphthong.",
+"The iota in the three long diphthongs is presented in most texts as a subscript under the long vowel (iota subscript: ᾳ, ῃ, ῳ), a convention developed in medieval Greek manuscripts and imitated in the typographic conventions of Greek since the Renaissance. The earlier practice was to write iota in normal position at normal size after the vowel (iota adscript: αι, ηι, ωι). (For a short time around the 12th century some scribes wrote a slightly smaller iota just to the right of the vowel and slightly lowered.) In some modern editions you will see iota adscript.",
+"Note on ηυ: It is very hard for English-speakers to distinguish between ηυ and ευ, and the distinction was lost in Attic itself in the course of the fourth century, so that words that properly had ηυ appeared spelled with ευ."
+]
+},
+{
+"id": "theta",
+"rows": [
+{
+"cells": [
+"Θ θ",
+"[conventional pronunciation] Voiceless dental fricative th",
+"Like th in English thin (late ancient and modern pronunciation)",
+"ἀγαθός"
+],
+"clips": [
+{
+"n": "1",
+"label": "Θ θ",
+"old": false,
+"f": "thetaf.mp3",
+"m": "thetam.mp3"
+},
+{
+"n": "2",
+"label": "ἀγαθός",
+"old": false,
+"f": "agathosf.mp3",
+"m": "agathosm.mp3"
+}
+]
+},
+{
+"cells": [
+"[classical Attic] an aspirated tau, that is, aspirated voiceless dental plosive (click the inscriptional letter at left to hear this)",
+"Like the English initial t in top"
+],
+"clips": [
+{
+"n": "3",
+"label": "Classical Attic",
+"old": true,
+"f": "oldthetf.mp3",
+"m": "oldthetm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "iota",
+"rows": [
+{
+"cells": [
+"Ι ῐ",
+"Short close front vowel",
+"Like the i in French vite (the i in English bit is similar but more open)",
+"βίος"
+],
+"clips": [
+{
+"n": "1",
+"label": "Ι ῐ",
+"old": false,
+"f": "shortif.mp3",
+"m": "shortim.mp3"
+},
+{
+"n": "2",
+"label": "βίος",
+"old": false,
+"f": "biosf.mp3",
+"m": "biosm.mp3"
+}
+]
+},
+{
+"cells": [
+"ῑ",
+"Long close front vowel",
+"Like the i in French vive)",
+"τῑμή"
+],
+"clips": [
+{
+"n": "3",
+"label": "ῑ",
+"old": false,
+"f": "longif.mp3",
+"m": "longim.mp3"
+},
+{
+"n": "4",
+"label": "τῑμή",
+"old": false,
+"f": "timhf.mp3",
+"m": "timhm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "kappa",
+"rows": [
+{
+"cells": [
+"Κ κ",
+"Voiceless velar plosive",
+"Like English k, but completely unaspirated",
+"νίκη"
+],
+"clips": [
+{
+"n": "1",
+"label": "Κ κ",
+"old": false,
+"f": "kf.mp3",
+"m": "km.mp3"
+},
+{
+"n": "2",
+"label": "νίκη",
+"old": false,
+"f": "nikhf.mp3",
+"m": "nikhm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "lambda",
+"rows": [
+{
+"cells": [
+"Λ λ",
+"Liquid",
+"Like a clear l in French or like English l before vowels",
+"ἥλιος"
+],
+"clips": [
+{
+"n": "1",
+"label": "Λ λ",
+"old": false,
+"f": "lambdaf.mp3",
+"m": "lambdam.mp3"
+},
+{
+"n": "2",
+"label": "ἥλιος",
+"old": false,
+"f": "heliosf.mp3",
+"m": "heliosm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "mu",
+"rows": [
+{
+"cells": [
+"Μ μ",
+"Labial nasal",
+"Like English m",
+"ἄνεμος"
+],
+"clips": [
+{
+"n": "1",
+"label": "Μ μ",
+"old": false,
+"f": "mf.mp3",
+"m": "mm.mp3"
+},
+{
+"n": "2",
+"label": "ἄνεμος",
+"old": false,
+"f": "anemosf.mp3",
+"m": "anemosm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "nu",
+"rows": [
+{
+"cells": [
+"Ν ν",
+"Dental nasal",
+"Like English n in net",
+"νίκη"
+],
+"clips": [
+{
+"n": "1",
+"label": "Ν ν",
+"old": false,
+"f": "nf.mp3",
+"m": "nm.mp3"
+},
+{
+"n": "2",
+"label": "νίκη",
+"old": false,
+"f": "nikhf.mp3",
+"m": "nikhm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "xi",
+"rows": [
+{
+"cells": [
+"Ξ ξ",
+"Double consonant [ks]",
+"Like English x in fox",
+"δόξα"
+],
+"clips": [
+{
+"n": "1",
+"label": "Ξ ξ",
+"old": false,
+"f": "xif.mp3",
+"m": "xim.mp3"
+},
+{
+"n": "2",
+"label": "δόξα",
+"old": false,
+"f": "doxaf.mp3",
+"m": "doxam.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "omicron",
+"rows": [
+{
+"cells": [
+"Ο ο",
+"Short back mid vowel",
+"Like o in German Gott",
+"βίος"
+],
+"clips": [
+{
+"n": "1",
+"label": "Ο ο",
+"old": false,
+"f": "omicronf.mp3",
+"m": "omicronm.mp3"
+},
+{
+"n": "2",
+"label": "βίος",
+"old": false,
+"f": "biosf.mp3",
+"m": "biosm.mp3"
+}
+]
+},
+{
+"cells": [
+"οι",
+"Diphthong",
+"Like the vowel in English boy or coin",
+"λόγοι"
+],
+"clips": [
+{
+"n": "3",
+"label": "οι",
+"old": false,
+"f": "oif.mp3",
+"m": "oim.mp3"
+},
+{
+"n": "4",
+"label": "λόγοι",
+"old": false,
+"f": "logoif.mp3",
+"m": "logoim.mp3"
+}
+]
+},
+{
+"cells": [
+"ου",
+"Digraph representing (during most of the classical period) a long close back vowel [u] (= oo)",
+"Like English oo in pool or French ou in rouge",
+"λόγου"
+],
+"clips": [
+{
+"n": "5",
+"label": "ου",
+"old": false,
+"f": "ouf.mp3",
+"m": "oum.mp3"
+},
+{
+"n": "6",
+"label": "λόγου",
+"old": false,
+"f": "logouf.mp3",
+"m": "logoum.mp3"
+}
+]
+}
+],
+"notes": [
+"Note on ου: In classical Attic this was a single sound (monophthong) written with two letters (digraph). In some words this long vowel derived from a true diphthong, always spelled ΟΥ in the old Attic alphabet (genuine diphthong). In some other words this vowel resulted from the process of contraction (as in the genitive ending -ους from -εος) or compensatory lengthening (as in the accusative ending -ους from * -ονς), and was spelled Ο in the old Attic alphabet (spurious diphthong). The distinction between spurious and genuine is important for interpreting inscriptions and for understanding some contracts in Attic inflections."
+]
+},
+{
+"id": "pi",
+"rows": [
+{
+"cells": [
+"Π π",
+"Voiceless labial plosive, totally unaspirated",
+"Like French p or non-initial English p",
+"τράπεζα"
+],
+"clips": [
+{
+"n": "1",
+"label": "Π π",
+"old": false,
+"f": "pf.mp3",
+"m": "pm.mp3"
+},
+{
+"n": "2",
+"label": "τράπεζα",
+"old": false,
+"f": "trapezaf.mp3",
+"m": "trapezam.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "rho",
+"rows": [
+{
+"cells": [
+"Ρ ρ",
+"Trilled alveolar liquid",
+"A rolled r as in Italian or Scottish",
+"τράπεζα χώρα"
+],
+"clips": [
+{
+"n": "1",
+"label": "Ρ ρ",
+"old": false,
+"f": "rf.mp3",
+"m": "rm.mp3"
+},
+{
+"n": "2",
+"label": "τράπεζα",
+"old": false,
+"f": "trapezaf.mp3",
+"m": "trapezam.mp3"
+},
+{
+"n": "3",
+"label": "χώρα",
+"old": false,
+"f": "xwraf.mp3",
+"m": "xwram.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "sigma",
+"rows": [
+{
+"cells": [
+"Σ σ (ς ϲ)",
+"Voiceless fricative",
+"Like the English soft s in mouse",
+"νόσος"
+],
+"clips": [
+{
+"n": "1",
+"label": "Σ σ (ς ϲ)",
+"old": false,
+"f": "sf.mp3",
+"m": "sm.mp3"
+},
+{
+"n": "2",
+"label": "νόσος",
+"old": false,
+"f": "nososf.mp3",
+"m": "nososm.mp3"
+}
+]
+},
+{
+"cells": [
+"Σ σ",
+"Voiced fricative when before the voiced consonants β, γ, δ, μ",
+"Like the s in English muse",
+"πρέσβεις"
+],
+"clips": [
+{
+"n": "3",
+"label": "Σ σ",
+"old": false,
+"f": "voicedSf.mp3",
+"m": "voicedSm.mp3"
+},
+{
+"n": "4",
+"label": "πρέσβεις",
+"old": false,
+"f": "presbeif.mp3",
+"m": "presbeim.mp3"
+}
+]
+}
+],
+"notes": [
+"Note on typography: You will see two forms of lowercase sigma in most books, σ at the beginning of or within a word, ς at the end of a word (final sigma). In some texts you will find a single, older form of sigma, ϲ (lunate sigma), in all positions instead of σ/ς."
+]
+},
+{
+"id": "tau",
+"rows": [
+{
+"cells": [
+"Τ τ",
+"Voiceless dental plosive, totally unaspirated",
+"Like French t or non-initial English t",
+"τιμή τράπεζα"
+],
+"clips": [
+{
+"n": "1",
+"label": "Τ τ",
+"old": false,
+"f": "tf.mp3",
+"m": "tm.mp3"
+},
+{
+"n": "3",
+"label": "τιμή",
+"old": false,
+"f": "timhf.mp3",
+"m": "timhm.mp3"
+},
+{
+"n": "2",
+"label": "τράπεζα",
+"old": false,
+"f": "trapezaf.mp3",
+"m": "trapezam.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "upsilon",
+"rows": [
+{
+"cells": [
+"Υ ῠ",
+"Short close front rounded vowel",
+"Like short French u (as in lune) or German ü = [ÿ]",
+"φῠγή"
+],
+"clips": [
+{
+"n": "1",
+"label": "Υ ῠ",
+"old": false,
+"f": "shortuf.mp3",
+"m": "shortum.mp3"
+},
+{
+"n": "2",
+"label": "φῠγή",
+"old": false,
+"f": "fughf.mp3",
+"m": "fughm.mp3"
+}
+]
+},
+{
+"cells": [
+"ῡ",
+"Long front close rounded vowel",
+"Like long French u (as in ruse) or German ü",
+"ψῡχή"
+],
+"clips": [
+{
+"n": "3",
+"label": "ῡ",
+"old": false,
+"f": "longuf.mp3",
+"m": "longum.mp3"
+},
+{
+"n": "4",
+"label": "ψῡχή",
+"old": false,
+"f": "psuxhf.mp3",
+"m": "psuxhm.mp3"
+}
+]
+},
+{
+"cells": [
+"υι",
+"Diphthong combining the rounded vowel [ÿ] with semivocalic i = [j]",
+"υἱός"
+],
+"clips": [
+{
+"n": "5",
+"label": "υι",
+"old": false,
+"f": "uif.mp3",
+"m": "uim.mp3"
+},
+{
+"n": "6",
+"label": "υἱός",
+"old": false,
+"f": "huiosf.mp3",
+"m": "huiosm.mp3"
+}
+]
+}
+],
+"notes": [
+"Note on υ: Upsilon was earlier a close back rounded vowel [u] (= oo), and it retained this value in forming the diphthongs αυ, ευ, ηυ. In classical Attic, the sound [u] was conveyed by ου.",
+"Note on υι: The full pronunciation of the diphthong was [ÿj] or [ÿjj], but in classical Attic the semivocalic iota was weakened to a glide between vowels and sometimes omitted in spelling (as in ὑός for υἱός)."
+]
+},
+{
+"id": "phi",
+"rows": [
+{
+"cells": [
+"Φ φ",
+"[conventional pronunciation] Voiceless labiodental fricative",
+"Like the fricative f in English foot (late ancient and modern pronunciation)",
+"φυγή"
+],
+"clips": [
+{
+"n": "1",
+"label": "Φ φ",
+"old": false,
+"f": "phif.mp3",
+"m": "phim.mp3"
+},
+{
+"n": "2",
+"label": "φυγή",
+"old": false,
+"f": "fughf.mp3",
+"m": "fughm.mp3"
+}
+]
+},
+{
+"cells": [
+"[classical Attic] an aspirated pi, that is, an aspirated voiceless labial plosive (click the inscriptional letter at left to hear this)",
+"Like the English initial p in pot"
+],
+"clips": [
+{
+"n": "3",
+"label": "Classical Attic",
+"old": true,
+"f": "oldphif.mp3",
+"m": "oldphim.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "chi",
+"rows": [
+{
+"cells": [
+"Χ χ",
+"Aspirated voiceless velar plosive (aspirated kappa)",
+"Like the c in English cat or like the ch in Scottish loch",
+"χώρα"
+],
+"clips": [
+{
+"n": "1",
+"label": "Χ χ",
+"old": false,
+"f": "chif.mp3",
+"m": "chim.mp3"
+},
+{
+"n": "3",
+"label": "χώρα",
+"old": false,
+"f": "xwraf.mp3",
+"m": "xwram.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "psi",
+"rows": [
+{
+"cells": [
+"Ψ ψ",
+"Double consonant [ps]",
+"Like ps in English lapse",
+"ψυχή"
+],
+"clips": [
+{
+"n": "1",
+"label": "Ψ ψ",
+"old": false,
+"f": "psif.mp3",
+"m": "psim.mp3"
+},
+{
+"n": "3",
+"label": "ψυχή",
+"old": false,
+"f": "psuxhf.mp3",
+"m": "psuxhm.mp3"
+}
+]
+}
+],
+"notes": []
+},
+{
+"id": "omega",
+"rows": [
+{
+"cells": [
+"Ω ω",
+"Long open central-back vowel",
+"Like aw in English saw (but see note)",
+"χώρα"
+],
+"clips": [
+{
+"n": "1",
+"label": "Ω ω",
+"old": false,
+"f": "omegaf.mp3",
+"m": "omegam.mp3"
+},
+{
+"n": "2",
+"label": "χώρα",
+"old": false,
+"f": "xwraf.mp3",
+"m": "xwram.mp3"
+}
+]
+},
+{
+"cells": [
+"ῳ",
+"‘Long diphthong’",
+"Same as plain omega",
+"λόγῳ"
+],
+"clips": [
+{
+"n": "3",
+"label": "Classical Attic",
+"old": true,
+"f": "oldWIf.mp3",
+"m": "oldWIm.mp3"
+},
+{
+"n": "1",
+"label": "ῳ",
+"old": false,
+"f": "omegaf.mp3",
+"m": "omegam.mp3"
+},
+{
+"n": "4",
+"label": "λόγῳ",
+"old": false,
+"f": "logwif.mp3",
+"m": "logwim.mp3"
+}
+]
+}
+],
+"notes": [
+"Note on ω: You may also hear omega pronounced like long o in English go.",
+"Note on ῳ: This is a so-called long diphthong, because it is a combination of long vowel ω and ι. The recommended pronunciation reflects postclassical practice. In the fifth century this was a true diphthong, but the iota part of the sound weakened during the fourth century to a glide and then disappeared. Click on the image of inscription ΟΙ to hear an approximation of the original diphthong and the weakened diphthong.",
+"The iota in the three long diphthongs is presented in most texts as a subscript under the long vowel (iota subscript: ᾳ, ῃ, ῳ), a convention developed in medieval Greek manuscripts and imitated in the typographic conventions of Greek since the Renaissance. The earlier practice was to write iota in normal position at normal size after the vowel (iota adscript: αι, ηι, ωι). (For a short time around the 12th century some scribes wrote a slightly smaller iota just to the right of the vowel and slightly lowered.) In some modern editions you will see iota adscript."
+]
+},
+{
+"id": "breathings",
+"rows": [
+{
+"cells": [
+"῾",
+"Aspirate or rough breathing: a sign placed over an initial vowel or initial rho to indicate an initial h-sound",
+"ἥλιος ὁδός"
+],
+"clips": [
+{
+"n": "1",
+"label": "῾",
+"old": false,
+"f": "roughbrf.mp3",
+"m": "roughbrm.mp3"
+},
+{
+"n": "2",
+"label": "ἥλιος",
+"old": false,
+"f": "heliosf.mp3",
+"m": "heliosm.mp3"
+},
+{
+"n": "3",
+"label": "ὁδός",
+"old": false,
+"f": "hodosf.mp3",
+"m": "hodosm.mp3"
+}
+]
+},
+{
+"cells": [
+"᾿",
+"Smooth breathing: a sign placed over an initial vowel to indicate the absence of aspiration; hence, no additional sound",
+"ἄνεμος"
+],
+"clips": [
+{
+"n": "4",
+"label": "ἄνεμος",
+"old": false,
+"f": "anemosf.mp3",
+"m": "anemosm.mp3"
+}
+]
+}
+],
+"notes": [
+"In the old Attic alphabet Η or heta represented the h-sound. In the Ionic alphabet, the same symbol represented a vowel, eta, because the Ionic dialect had lost aspirations and had no need for heta. When the Ionic alphabet was adopted in Athens (2nd half of the 5th cent. B.C.E.), the h-sound was no longer represented in writing. Subsequently, the rough breathing sign was created by using of the left half of Η to indicate [h], and the smooth breathing sign was created as its mirror image to represent the lack of the h-sound. These signs were introduced by Alexandrian scholars in the 2nd cent. B.C.E. and during the Byzantine period developed into the curved form we now use."
+]
+}
+],
+"consonants": [
+{
+"label": "β",
+"f": "bf.mp3",
+"m": "bm.mp3"
+},
+{
+"label": "π",
+"f": "pf.mp3",
+"m": "pm.mp3"
+},
+{
+"label": "φ",
+"f": "phif.mp3",
+"m": "phim.mp3"
+},
+{
+"label": "Old Attic phi",
+"f": "oldphif.mp3",
+"m": "oldphim.mp3"
+},
+{
+"label": "γ",
+"f": "gf.mp3",
+"m": "gm.mp3"
+},
+{
+"label": "κ",
+"f": "kappaf.mp3",
+"m": "kappam.mp3"
+},
+{
+"label": "χ",
+"f": "chif.mp3",
+"m": "chim.mp3"
+},
+{
+"label": "δ",
+"f": "df.mp3",
+"m": "dm.mp3"
+},
+{
+"label": "τ",
+"f": "tf.mp3",
+"m": "tm.mp3"
+},
+{
+"label": "θ",
+"f": "thetaf.mp3",
+"m": "thetam.mp3"
+},
+{
+"label": "Old Attic theta",
+"f": "oldthetf.mp3",
+"m": "oldthetm.mp3"
+}
+],
+"vowels": {
+"1": {
+"f": "shortaf.mp3",
+"m": "shortam.mp3"
+},
+"2": {
+"f": "longaf.mp3",
+"m": "longam.mp3"
+},
+"3": {
+"f": "epsilonf.mp3",
+"m": "epsilonm.mp3"
+},
+"4": {
+"f": "eif.mp3",
+"m": "eim.mp3"
+},
+"5": {
+"f": "etaf.mp3",
+"m": "etam.mp3"
+},
+"6": {
+"f": "shortif.mp3",
+"m": "shortim.mp3"
+},
+"7": {
+"f": "longif.mp3",
+"m": "longim.mp3"
+},
+"8": {
+"f": "omicronf.mp3",
+"m": "omicronm.mp3"
+},
+"9": {
+"f": "ouf.mp3",
+"m": "oum.mp3"
+},
+"10": {
+"f": "omegaf.mp3",
+"m": "omegam.mp3"
+},
+"11": {
+"f": "shortuf.mp3",
+"m": "shortum.mp3"
+},
+"12": {
+"f": "longuf.mp3",
+"m": "longum.mp3"
+}
+},
+"practice": [
+{
+"unit": 3,
+"words": [
+{
+"n": 1,
+"w": "ἄγγελος",
+"g": "messenger",
+"f": "aggelosf.mp3",
+"m": "aggelosm.mp3"
+},
+{
+"n": 2,
+"w": "ἄνεμος",
+"g": "wind",
+"f": "anemosf.mp3",
+"m": "anemosm.mp3"
+},
+{
+"n": 3,
+"w": "ἄνθρωπος",
+"g": "human being",
+"f": "anthrwpf.mp3",
+"m": "anthrwpm.mp3"
+},
+{
+"n": 4,
+"w": "βίος",
+"g": "life",
+"f": "biosf.mp3",
+"m": "biosm.mp3"
+},
+{
+"n": 5,
+"w": "ἥλιος",
+"g": "sun",
+"f": "heliosf.mp3",
+"m": "heliosm.mp3"
+},
+{
+"n": 6,
+"w": "θάνατος",
+"g": "death",
+"f": "thanatof.mp3",
+"m": "thanatom.mp3"
+},
+{
+"n": 7,
+"w": "θεός",
+"g": "god",
+"f": "theosf.mp3",
+"m": "theosm.mp3"
+},
+{
+"n": 8,
+"w": "ἵππος",
+"g": "horse",
+"f": "hipposf.mp3",
+"m": "hipposm.mp3"
+},
+{
+"n": 9,
+"w": "λόγος",
+"g": "word",
+"f": "logosf.mp3",
+"m": "logosm.mp3"
+},
+{
+"n": 10,
+"w": "νόμος",
+"g": "custom, law",
+"f": "nomosf.mp3",
+"m": "nomosm.mp3"
+},
+{
+"n": 11,
+"w": "πόλεμος",
+"g": "war",
+"f": "polemosf.mp3",
+"m": "polemosm.mp3"
+},
+{
+"n": 12,
+"w": "στρατηγός",
+"g": "general",
+"f": "strathgf.mp3",
+"m": "strathgm.mp3"
+},
+{
+"n": 13,
+"w": "φόβος",
+"g": "fear",
+"f": "fobosf.mp3",
+"m": "fobosm.mp3"
+},
+{
+"n": 14,
+"w": "νόσος",
+"g": "sickness",
+"f": "nososf.mp3",
+"m": "nososm.mp3"
+},
+{
+"n": 15,
+"w": "ὁδός",
+"g": "road",
+"f": "hodosf.mp3",
+"m": "hodosm.mp3"
+},
+{
+"n": 16,
+"w": "ψῆφος",
+"g": "pebble, vote",
+"f": "pshfosf.mp3",
+"m": "pshfosm.mp3"
+},
+{
+"n": 17,
+"w": "βιβλίον",
+"g": "book",
+"f": "biblionf.mp3",
+"m": "biblionm.mp3"
+},
+{
+"n": 18,
+"w": "δῶρον",
+"g": "gift",
+"f": "dwronf.mp3",
+"m": "dwronm.mp3"
+},
+{
+"n": 19,
+"w": "ἔργον",
+"g": "work",
+"f": "ergonf.mp3",
+"m": "ergonm.mp3"
+},
+{
+"n": 20,
+"w": "μέτρον",
+"g": "measure",
+"f": "metronf.mp3",
+"m": "metronm.mp3"
+},
+{
+"n": 21,
+"w": "παιδίον",
+"g": "child",
+"f": "paidionf.mp3",
+"m": "paidionm.mp3"
+},
+{
+"n": 22,
+"w": "ἀπό",
+"g": "away from",
+"f": "apof.mp3",
+"m": "apom.mp3"
+},
+{
+"n": 23,
+"w": "ἐκ, ἐξ",
+"g": "out of",
+"f": "ekf.mp3",
+"m": "ekm.mp3"
+},
+{
+"n": 24,
+"w": "ἐν",
+"g": "in, at",
+"f": "enf.mp3",
+"m": "enm.mp3"
+},
+{
+"n": 25,
+"w": "ἐς, εἰς",
+"g": "into",
+"f": "eisf.mp3",
+"m": "eism.mp3"
+},
+{
+"n": 26,
+"w": "σύν",
+"g": "with",
+"f": "sunf.mp3",
+"m": "sunm.mp3"
+},
+{
+"n": 27,
+"w": "οὐ",
+"g": "not",
+"f": "ouf.mp3",
+"m": "oum.mp3"
+}
+]
+},
+{
+"unit": 4,
+"words": [
+{
+"n": 1,
+"w": "ἀγορά",
+"g": "marketplace",
+"f": "agoraf.mp3",
+"m": "agoram.mp3"
+},
+{
+"n": 2,
+"w": "δημοκρατία",
+"g": "democracy",
+"f": "dhmokraf.mp3",
+"m": "dhmokram.mp3"
+},
+{
+"n": 3,
+"w": "ἡμέρα",
+"g": "day",
+"f": "hhmeraf.mp3",
+"m": "hhmeram.mp3"
+},
+{
+"n": 4,
+"w": "θεά",
+"g": "goddess",
+"f": "theaf.mp3",
+"m": "theam.mp3"
+},
+{
+"n": 5,
+"w": "θύρα",
+"g": "door",
+"f": "thuraf.mp3",
+"m": "thuram.mp3"
+},
+{
+"n": 6,
+"w": "στρατιά",
+"g": "army",
+"f": "stratiaf.mp3",
+"m": "stratiam.mp3"
+},
+{
+"n": 7,
+"w": "συμφορά",
+"g": "event, misfortune",
+"f": "sumforaf.mp3",
+"m": "sumforam.mp3"
+},
+{
+"n": 8,
+"w": "φιλία",
+"g": "friendship",
+"f": "filiaf.mp3",
+"m": "filiam.mp3"
+},
+{
+"n": 9,
+"w": "χώρα",
+"g": "land",
+"f": "xwraf.mp3",
+"m": "xwram.mp3"
+},
+{
+"n": 10,
+"w": "ἀρετή",
+"g": "excellence",
+"f": "arethf.mp3",
+"m": "arethm.mp3"
+},
+{
+"n": 11,
+"w": "ἀρχή",
+"g": "beginning",
+"f": "arxhf.mp3",
+"m": "arxhm.mp3"
+},
+{
+"n": 12,
+"w": "γνώμη",
+"g": "judgment",
+"f": "gnwmhf.mp3",
+"m": "gnwmhm.mp3"
+},
+{
+"n": 13,
+"w": "δίκη",
+"g": "justice",
+"f": "dikhf.mp3",
+"m": "dikhm.mp3"
+},
+{
+"n": 14,
+"w": "ἡδονή",
+"g": "pleasure",
+"f": "hhdonhf.mp3",
+"m": "hhdonhm.mp3"
+},
+{
+"n": 15,
+"w": "νίκη",
+"g": "victory",
+"f": "nikhf.mp3",
+"m": "nikhm.mp3"
+},
+{
+"n": 16,
+"w": "σκηνή",
+"g": "tent",
+"f": "skhnhf.mp3",
+"m": "skhnhm.mp3"
+},
+{
+"n": 17,
+"w": "τιμή",
+"g": "honor",
+"f": "timhf.mp3",
+"m": "timhm.mp3"
+},
+{
+"n": 18,
+"w": "φυγή",
+"g": "flight, exile",
+"f": "fughf.mp3",
+"m": "fughm.mp3"
+},
+{
+"n": 19,
+"w": "φωνή",
+"g": "voice",
+"f": "fwnhf.mp3",
+"m": "fwnhm.mp3"
+},
+{
+"n": 20,
+"w": "ψυχή",
+"g": "soul",
+"f": "psuxhf.mp3",
+"m": "psuxhm.mp3"
+},
+{
+"n": 21,
+"w": "παιδεία",
+"g": "training, education",
+"f": "paideiaf.mp3",
+"m": "paideiam.mp3"
+}
+]
+},
+{
+"unit": 5,
+"words": [
+{
+"n": 1,
+"w": "ἄγω",
+"g": "lead",
+"f": "agwf.mp3",
+"m": "agwm.mp3"
+},
+{
+"n": 2,
+"w": "ἀποθνῄσκω",
+"g": "die",
+"f": "apothnhf.mp3",
+"m": "apothnhm.mp3"
+},
+{
+"n": 3,
+"w": "ἄρχω",
+"g": "begin, rule",
+"f": "arxwf.mp3",
+"m": "arxwm.mp3"
+},
+{
+"n": 4,
+"w": "γράφω",
+"g": "write",
+"f": "grafwf.mp3",
+"m": "grafwm.mp3"
+},
+{
+"n": 5,
+"w": "ἐθέλω",
+"g": "be willing",
+"f": "ethelwf.mp3",
+"m": "ethelwm.mp3"
+},
+{
+"n": 6,
+"w": "ἐλαύνω",
+"g": "drive, march",
+"f": "elaunwf.mp3",
+"m": "elaunwm.mp3"
+},
+{
+"n": 7,
+"w": "ἐπιτρέπω",
+"g": "entrust",
+"f": "epitrepf.mp3",
+"m": "epitrepm.mp3"
+},
+{
+"n": 8,
+"w": "ἔχω",
+"g": "have",
+"f": "exwf.mp3",
+"m": "exwm.mp3"
+},
+{
+"n": 9,
+"w": "λαμβάνω",
+"g": "take",
+"f": "lambanwf.mp3",
+"m": "lambanwm.mp3"
+},
+{
+"n": 10,
+"w": "λέγω",
+"g": "say",
+"f": "legwf.mp3",
+"m": "legwm.mp3"
+},
+{
+"n": 11,
+"w": "λείπω",
+"g": "leave",
+"f": "leipwf.mp3",
+"m": "leipwm.mp3"
+},
+{
+"n": 12,
+"w": "λύω",
+"g": "loosen",
+"f": "luwf.mp3",
+"m": "luwm.mp3"
+},
+{
+"n": 13,
+"w": "μένω",
+"g": "remain",
+"f": "menwf.mp3",
+"m": "menwm.mp3"
+},
+{
+"n": 14,
+"w": "πείθω",
+"g": "persuade",
+"f": "peithwf.mp3",
+"m": "peithwm.mp3"
+},
+{
+"n": 15,
+"w": "πέμπω",
+"g": "send",
+"f": "pempwf.mp3",
+"m": "pempwm.mp3"
+},
+{
+"n": 16,
+"w": "φέρω",
+"g": "bear",
+"f": "ferwf.mp3",
+"m": "ferwm.mp3"
+},
+{
+"n": 17,
+"w": "φεύγω",
+"g": "flee",
+"f": "feugwf.mp3",
+"m": "feugwm.mp3"
+}
+]
+},
+{
+"unit": 6,
+"words": [
+{
+"n": 1,
+"w": "ἀλήθεια",
+"g": "truth",
+"f": "alhtheif.mp3",
+"m": "alhtheim.mp3"
+},
+{
+"n": 2,
+"w": "γέφυρα",
+"g": "bridge",
+"f": "gefuraf.mp3",
+"m": "gefuram.mp3"
+},
+{
+"n": 3,
+"w": "μοῖρα",
+"g": "portion",
+"f": "moiraf.mp3",
+"m": "moiram.mp3"
+},
+{
+"n": 4,
+"w": "πεῖρα",
+"g": "attempt",
+"f": "peiraf.mp3",
+"m": "peiram.mp3"
+},
+{
+"n": 5,
+"w": "ὑγίεια",
+"g": "health",
+"f": "hugieiaf.mp3",
+"m": "hugieiam.mp3"
+},
+{
+"n": 6,
+"w": "γλῶττα",
+"g": "tongue",
+"f": "glwttaf.mp3",
+"m": "glwttam.mp3"
+},
+{
+"n": 7,
+"w": "δόξα",
+"g": "opinion",
+"f": "doxaf.mp3",
+"m": "doxam.mp3"
+},
+{
+"n": 8,
+"w": "θάλαττα",
+"g": "sea",
+"f": "thalattf.mp3",
+"m": "thalattm.mp3"
+},
+{
+"n": 9,
+"w": "τράπεζα",
+"g": "table",
+"f": "trapezaf.mp3",
+"m": "trapezam.mp3"
+},
+{
+"n": 10,
+"w": "νεανίας",
+"g": "young man",
+"f": "neaniasf.mp3",
+"m": "neaniasm.mp3"
+},
+{
+"n": 11,
+"w": "δεσπότης",
+"g": "master",
+"f": "despothf.mp3",
+"m": "despothm.mp3"
+},
+{
+"n": 12,
+"w": "δικαστής",
+"g": "juryman",
+"f": "dikasthf.mp3",
+"m": "dikasthm.mp3"
+},
+{
+"n": 13,
+"w": "κριτής",
+"g": "judge, umpire",
+"f": "krithsf.mp3",
+"m": "krithsm.mp3"
+},
+{
+"n": 14,
+"w": "ναύτης",
+"g": "sailor",
+"f": "nauthsf.mp3",
+"m": "nauthsm.mp3"
+},
+{
+"n": 15,
+"w": "ὁπλίτης",
+"g": "hoplite",
+"f": "hoplithf.mp3",
+"m": "hoplithm.mp3"
+},
+{
+"n": 16,
+"w": "ποιητής",
+"g": "poet",
+"f": "poihthsf.mp3",
+"m": "poihthsm.mp3"
+},
+{
+"n": 17,
+"w": "πολίτης",
+"g": "citizen",
+"f": "polithsf.mp3",
+"m": "polithsm.mp3"
+},
+{
+"n": 18,
+"w": "στρατιώτης",
+"g": "soldier",
+"f": "stratiwf.mp3",
+"m": "stratiwm.mp3"
+},
+{
+"n": 19,
+"w": "διά",
+"g": "through",
+"f": "diaf.mp3",
+"m": "diam.mp3"
+},
+{
+"n": 20,
+"w": "μετά",
+"g": "among, with",
+"f": "metaf.mp3",
+"m": "metam.mp3"
+}
+]
+},
+{
+"unit": 7,
+"words": [
+{
+"n": 1,
+"w": "ἀγαθός",
+"g": "good",
+"f": "agathosf.mp3",
+"m": "agathosm.mp3"
+},
+{
+"n": 2,
+"w": "αἰσχρός",
+"g": "ugly, shameful",
+"f": "aisxrosf.mp3",
+"m": "aisxrosm.mp3"
+},
+{
+"n": 3,
+"w": "ἄξιος",
+"g": "worthy",
+"f": "axiosf.mp3",
+"m": "axiosm.mp3"
+},
+{
+"n": 4,
+"w": "δῆλος",
+"g": "clear",
+"f": "dhlosf.mp3",
+"m": "dhlosm.mp3"
+},
+{
+"n": 5,
+"w": "δίκαιος",
+"g": "just",
+"f": "dikaiosf.mp3",
+"m": "dikaiosm.mp3"
+},
+{
+"n": 6,
+"w": "κακός",
+"g": "bad",
+"f": "kakosf.mp3",
+"m": "kakosm.mp3"
+},
+{
+"n": 7,
+"w": "καλός",
+"g": "beautiful",
+"f": "kalosf.mp3",
+"m": "kalosm.mp3"
+},
+{
+"n": 8,
+"w": "μακρός",
+"g": "long",
+"f": "makrosf.mp3",
+"m": "makrosm.mp3"
+},
+{
+"n": 9,
+"w": "μικρός",
+"g": "small",
+"f": "mikrosf.mp3",
+"m": "mikrosm.mp3"
+},
+{
+"n": 10,
+"w": "πονηρός",
+"g": "worthless",
+"f": "ponhrosf.mp3",
+"m": "ponhrosm.mp3"
+},
+{
+"n": 11,
+"w": "σοφός",
+"g": "wise",
+"f": "sofosf.mp3",
+"m": "sofosm.mp3"
+},
+{
+"n": 12,
+"w": "φίλιος",
+"g": "friendly",
+"f": "filiosf.mp3",
+"m": "filiosm.mp3"
+},
+{
+"n": 13,
+"w": "χαλεπός",
+"g": "difficult",
+"f": "xaleposf.mp3",
+"m": "xaleposm.mp3"
+},
+{
+"n": 14,
+"w": "ἱερός",
+"g": "holy",
+"f": "hierosf.mp3",
+"m": "hierosm.mp3"
+},
+{
+"n": 15,
+"w": "πεζός",
+"g": "on foot",
+"f": "pezosf.mp3",
+"m": "pezosm.mp3"
+},
+{
+"n": 16,
+"w": "πλούσιος",
+"g": "wealthy",
+"f": "plousiof.mp3",
+"m": "plousiom.mp3"
+},
+{
+"n": 17,
+"w": "πολέμιος",
+"g": "hostile",
+"f": "polemiof.mp3",
+"m": "polemiom.mp3"
+},
+{
+"n": 18,
+"w": "φίλος",
+"g": "dear, friend",
+"f": "filosf.mp3",
+"m": "filosm.mp3"
+}
+]
+},
+{
+"unit": 8,
+"words": [
+{
+"n": 1,
+"w": "πλοῦτος",
+"g": "wealth",
+"f": "ploutosf.mp3",
+"m": "ploutosm.mp3"
+},
+{
+"n": 2,
+"w": "πόνος",
+"g": "toil",
+"f": "ponosf.mp3",
+"m": "ponosm.mp3"
+},
+{
+"n": 3,
+"w": "ποταμός",
+"g": "river",
+"f": "potamosf.mp3",
+"m": "potamosm.mp3"
+},
+{
+"n": 5,
+"w": "τρόπος",
+"g": "turn, way",
+"f": "troposf.mp3",
+"m": "troposm.mp3"
+},
+{
+"n": 6,
+"w": "ὕπνος",
+"g": "sleep",
+"f": "hupnosf.mp3",
+"m": "hupnosm.mp3"
+},
+{
+"n": 7,
+"w": "φθόνος",
+"g": "envy",
+"f": "fthonosf.mp3",
+"m": "fthonosm.mp3"
+},
+{
+"n": 9,
+"w": "χρόνος",
+"g": "time",
+"f": "xronosf.mp3",
+"m": "xronosm.mp3"
+},
+{
+"n": 18,
+"w": "ἐπί",
+"g": "upon",
+"f": "epif.mp3",
+"m": "epim.mp3"
+},
+{
+"n": 19,
+"w": "παρά",
+"g": "beside",
+"f": "paraf.mp3",
+"m": "param.mp3"
+},
+{
+"n": 20,
+"w": "πρός",
+"g": "next to",
+"f": "prosf.mp3",
+"m": "prosm.mp3"
+}
+]
+}
+],
+"practiceNote": "The recommendations given here reflect a commonly-adopted pedagogically practical compromise involving the admixture of the treatment of some sounds as they developed in late classical or postclassical pronunciation. One may attempt a more purist pronunciation (for instance of theta and phi), but this has been found to cause many students to commit spelling errors that are avoided with the compromise system. More details about particular sounds are given in the Pronunciation Guide module. Some words in the vocabularies of Units 3-8 of the second edition are not at this time represented in the pronunciation examples in this module. In this (June 2015) revision of the pronunciation modules, the sounds have been converted to mp3 format and are played directly from a javascript command, without the need for the Quicktime plugin. Up-to-date browsers should have no trouble playing the sounds. And they play on iOS devices (and perhaps on Android devices as well). If you are stuck with an old browser for some reason, the older version of Pronunciation Practice (requiring Quicktime plugin) can be accessed by clicking this link.",
+"guideNote": "The information presented here is essentially the same as the core information in Unit 1 of Introduction to Attic Greek, but broken into smaller chunks and provided with audio examples. The aim is to discuss the pronunciation of Attic Greek in the 5th and 4th centuries B.C.E. Pronunciation was shifting during this period, and shifted further over the following centuries of the history of Greek. The discussion is indebted to W. Sidney Allen, Vox Graeca: a Guide to the Pronunciation of Classical Greek (3rd edition, 1987) and other sources. The recommendations given here reflect a commonly-adopted pedagogically practical compromise involving the admixture of the treatment of some sounds as they developed in late classical or postclassical pronunciation. One may attempt a more purist pronunciation (for instance of theta and phi), but this has been found to cause many students to commit spelling errors that are avoided with the compromise system. In the following, a letter or group of letters in square brackets, such as [u], represents a phonetic transcription based on conventional values in the International Phonetic Alphabet (IPA). In this (June 2015) revision of the pronunciation modules, the sounds have been converted to mp3 format and are played directly from a javascript command, without the need for the Quicktime plugin. Up-to-date browsers should have no trouble playing the sounds. And they play on iOS devices (and perhaps on Android devices as well). If you are stuck with an old browser for some reason, the older version of Pronunciation Guide (requiring Quicktime plugin) can be accessed by clicking this link."
+}

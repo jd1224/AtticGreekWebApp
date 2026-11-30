@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1714">
+<title>Attic Greek Sounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study aid and practice room for a phone, in Mastronarde's own voice recordings
+   IDEA: a red-figure vase band; each letter is a card painted in clay on black glaze
+   PICTURE: a swipeable deck of letter cards with his clips, then ear trainer, speaking drill and word lists
+   COLOUR and TYPE: terracotta #c4552d on glaze black #1b1714, white ground; GFS Didot for Greek, Noto Sans for English
+   LAYOUT: one column; voice switch in header; deck; listen; speak; words; charts; marks; credits */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1b1714,#f3ece6);--mute:light-dark(#5d544d,#b8ada4);
+--clay:#c4552d;--clay2:light-dark(#f6e3da,#3a2219);--glaze:#1b1714;--line:light-dark(#e6ddd6,#2e2724);--card:light-dark(#faf7f5,#1d1917);
+--ok:light-dark(#2f6b3a,#8fd19e);--bad:light-dark(#a3301b,#ff9b85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.gk{font-family:"GFS Didot","Noto Serif",serif}
+header{background:var(--glaze);color:#f3ece6;padding:22px max(5vw,16px) 20px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;
+background:repeating-linear-gradient(90deg,var(--clay) 0 14px,transparent 14px 18px,var(--clay) 18px 22px,transparent 22px 26px)}
+h1{font:600 32px/1.05 "Noto Serif",serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 12px;color:#cfc4bb;font-size:15px;max-width:60ch}
+.seg{display:inline-flex;border:1px solid #6b5f57;border-radius:999px;padding:3px;gap:2px}
+.seg button{min-height:38px;padding:4px 14px;border-radius:999px;border:0;background:transparent;color:#f3ece6;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--clay);color:#1b1714;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;min-height:44px;display:flex;align-items:center}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.band{padding:24px max(5vw,16px);max-width:1000px;margin:0 auto}
+h2{font:600 24px/1.15 "Noto Serif",serif;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 16px;font-size:15px;max-width:66ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--clay);border-color:var(--clay);color:#1b1714;font-weight:600}
+.btn.rec{border-color:var(--bad);color:var(--bad)}
+.btn.rec.on{background:var(--bad);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+/* deck */
+.deckwrap{background:var(--glaze);padding:18px 0 14px}
+.deck{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 max(5vw,16px);scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(88vw,440px);scroll-snap-align:center;background:var(--clay);color:#1b1714;border-radius:18px;padding:16px;max-height:min(76vh,700px);overflow-y:auto;overscroll-behavior:contain}
+.slide .big{font-size:clamp(72px,22vw,108px);line-height:1;text-align:center;margin:0 0 6px}
+.slide .big span{font-size:.55em;opacity:.8;margin-left:.15em}
+.slide .nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:17px;border-bottom:1px solid rgba(27,23,20,.3);padding-bottom:8px;margin-bottom:6px}
+.slide .nm .gk{font-size:22px;font-weight:400}
+.gr{padding:10px 0;border-bottom:1px solid rgba(27,23,20,.18)}
+.gr:last-of-type{border-bottom:0}
+.gr .sym{font-size:28px;line-height:1.1}
+.gr p{margin:2px 0;font-size:15px}
+.gr .tag{font-size:12px;font-weight:600;text-transform:none;background:rgba(27,23,20,.14);border-radius:6px;padding:1px 6px;margin-right:4px}
+.clips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.clip{min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid #1b1714;background:#1b1714;color:#f3ece6;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.clip .gk{font-size:19px}
+.clip.old{background:transparent;color:#1b1714}
+.clip.playing{outline:3px solid #fff;outline-offset:1px}
+.slide details{margin-top:8px;font-size:14px;background:rgba(255,255,255,.25);border-radius:10px;padding:8px 12px}
+.slide summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.slide details p{margin:6px 0}
+.ctl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px;color:#f3ece6}
+.ctl button{min-width:52px;min-height:44px;border-radius:999px;border:1px solid #6b5f57;background:transparent;color:#f3ece6;font-size:20px;cursor:pointer}
+.ctl output{font-size:15px;min-width:5.5em;text-align:center}
+/* panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--clay);border-color:var(--clay);color:#1b1714;font-weight:600}
+.ear .play{width:96px;height:96px;border-radius:50%;border:0;background:var(--clay);color:#1b1714;font-size:34px;cursor:pointer;display:block;margin:4px auto 10px}
+.ear .q{text-align:center;color:var(--mute);font-size:15px;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.opts button{min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+.opts button .gk{font-size:26px;line-height:1.15}
+.opts button small{font-size:13px;color:var(--mute);text-align:center}
+.opts button.right{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.opts button.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
+.fb{min-height:1.6em;text-align:center;font-weight:600;margin:12px 0 8px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.score{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin-top:10px;flex-wrap:wrap}
+.drill .word{font-size:clamp(46px,13vw,68px);line-height:1.15;text-align:center;margin:4px 0 0}
+.drill .gloss{text-align:center;color:var(--mute);margin:0 0 14px}
+.drill .btnrow{justify-content:center}
+.drill .stat{text-align:center;color:var(--mute);font-size:14px;min-height:1.4em;margin:8px 0 0}
+.wave{display:block;width:100%;height:48px;margin-top:8px}
+/* lists */
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 20px}
+.wrow{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0}
+.wrow .gk{font-size:22px}
+.wrow span:not(.gk){color:var(--mute);font-size:14px;flex:1}
+.pb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px}
+.pb.playing{background:var(--clay);color:#1b1714;border-color:var(--clay)}
+.chart{display:grid;gap:6px}
+.chart .h{font-size:13px;color:var(--mute);align-self:end;padding:0 2px}
+.chart button{min-height:60px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chart button .gk{font-size:26px;line-height:1.1}
+.chart button small{font-size:12px;color:var(--mute)}
+.chart button.playing{border-color:var(--clay);box-shadow:inset 0 0 0 2px var(--clay)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.grid button{min-height:80px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.grid button .gk{font-size:30px;line-height:1}
+.grid button small{font-size:12px;color:var(--mute)}
+.row{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:start}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row>.gk{font-size:32px;line-height:1.05;color:var(--clay)}
+.row b{display:block}
+.row p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.aside{background:var(--clay2);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px}
+.aside p{margin:0 0 8px}.aside p:last-child{margin:0}
+footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:13px;max-width:1000px;margin:0 auto}
+footer a,.lede a{color:inherit}
+#loading{padding:40px 16px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Attic Greek, letter by letter</h1>
+  <p>Donald Mastronarde's recordings for every sound and every practice word. Tap a Greek word to hear it.</p>
+  <div class="seg" id="voice" role="group" aria-label="Voice"><button data-v="f">Female voice</button><button data-v="m">Male voice</button><button data-v="b">Both</button></div>
+</header>
+<div class="deckwrap" aria-label="Letter cards">
+  <div class="deck" id="deck" tabindex="0"><div id="loading">Loading the recordings…</div></div>
+  <div class="ctl"><button id="prev" aria-label="Previous letter">‹</button><output id="pos">1 of 24</output><button id="next" aria-label="Next letter">›</button></div>
+</div>
+<nav aria-label="Sections"><a href="#listen">Listen</a><a href="#speak">Speak</a><a href="#words">Words</a><a href="#charts">Sound charts</a><a href="#letters">Letters</a><a href="#marks">Breathings and accents</a></nav>
+
+<section class="band" id="listen">
+  <h2>Train your ear</h2>
+  <p class="lede">Press play, then pick what you heard. All sounds are Mastronarde's recordings except the accent set, which is synthesized to show the pitch shapes.</p>
+  <div class="chips" id="sets"></div>
+  <div class="panel ear">
+    <button class="play" id="earPlay" aria-label="Play the sound">▶</button>
+    <p class="q" id="earQ">Which one is it?</p>
+    <div class="opts" id="earOpts"></div>
+    <div class="fb" id="earFb" aria-live="polite"></div>
+    <div class="btnrow" style="justify-content:center"><button class="btn" id="earNext">Next sound</button></div>
+    <div class="score"><span id="earScore">0 right of 0</span><span id="earBest">Best streak 0</span></div>
+  </div>
+</section>
+
+<section class="band" id="speak">
+  <h2>Say it like he does</h2>
+  <p class="lede">Hear the word, record yourself, then play his version and yours back to back. Mark each word; the ones you miss come back sooner.</p>
+  <div class="chips" id="dUnits"></div>
+  <div class="panel drill">
+    <div class="word gk" id="dWord"></div>
+    <p class="gloss" id="dGloss"></p>
+    <div class="btnrow">
+      <button class="btn pri" id="dHear">▶ Hear him</button>
+      <button class="btn rec" id="dRec">● Record me</button>
+      <input type="file" id="dFile" accept="audio/*" capture hidden>
+      <button class="btn" id="dMe" disabled>▶ Me</button>
+      <button class="btn" id="dAB" disabled>▶ Him, then me</button>
+    </div>
+    <canvas class="wave" id="dWave" aria-hidden="true" hidden></canvas>
+    <p class="stat" id="dStat" aria-live="polite"></p>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn" id="dAgain">Again</button>
+      <button class="btn pri" id="dGot">Got it</button>
+    </div>
+    <div class="score"><span id="dCount"></span><button class="btn" id="dReset" style="min-height:36px;padding:4px 12px;font-size:13px">Reset progress</button></div>
+  </div>
+</section>
+
+<section class="band" id="words">
+  <h2>Practice words, Units 3 to 8</h2>
+  <p class="lede" id="wLede"></p>
+  <div class="chips" id="wUnits"></div>
+  <div class="wl" id="wList"></div>
+</section>
+
+<section class="band" id="charts">
+  <h2>Sound charts</h2>
+  <p class="lede">The vowels by length, and the stops by voicing and aspiration. "Classical" plays the older Attic sound for θ and φ.</p>
+  <div class="panel"><div class="chart" id="vChart" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div></div>
+  <div class="panel" style="margin-top:12px"><div class="chart" id="cChart" style="grid-template-columns:64px repeat(3,minmax(0,1fr))"></div></div>
+</section>
+
+<section class="band" id="letters">
+  <h2>All 24 letters</h2>
+  <p class="lede">Tap a letter to open its card at the top.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="band" id="marks">
+  <h2>Breathings and accents</h2>
+  <div id="br"></div>
+  <div id="mk"></div>
+  <div class="aside" id="mkNote"></div>
+</section>
+
+<footer>
+  <p>Recordings, descriptions and notes are by Donald J. Mastronarde from the Pronunciation Guide and Pronunciation Practice at <a href="https://atticgreek.org/">AtticGreek.org</a>, companion to his <i>Introduction to Attic Greek</i> (University of California Press). Used with his permission for non-commercial study. The accent demos are synthesized.</p>
+  <p id="about"></p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES=[['alpha','ἄλφα','a','v'],['beta','βῆτα','b','c'],['gamma','γάμμα','g','c'],['delta','δέλτα','d','c'],['epsilon','ἒ ψιλόν','e','v'],['zeta','ζῆτα','z','c'],['eta','ἦτα','ē','v'],['theta','θῆτα','th','c'],['iota','ἰῶτα','i','v'],['kappa','κάππα','k','c'],['lambda','λάβδα','l','c'],['mu','μῦ','m','c'],['nu','νῦ','n','c'],['xi','ξῖ','x','c'],['omicron','ὂ μικρόν','o','v'],['pi','πῖ','p','c'],['rho','ῥῶ','r','c'],['sigma','σίγμα','s','c'],['tau','ταῦ','t','c'],['upsilon','ὖ ψιλόν','u, y','v'],['phi','φῖ','ph','c'],['chi','χῖ','kh, ch','c'],['psi','ψῖ','ps','c'],['omega','ὢ μέγα','ō','v']];
+const UP='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ',LO='αβγδεζηθικλμνξοπρστυφχψω';
+let D=null;
+
+/* ---------- voice + playback ---------- */
+let voice='f';try{voice=localStorage.getItem('attic-voice')||'f'}catch(_){}
+const vbtns=[...$('voice').children];
+const drawVoice=()=>vbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===voice));
+$('voice').onclick=e=>{const b=e.target.closest('button');if(!b)return;voice=b.dataset.v;drawVoice();try{localStorage.setItem('attic-voice',voice)}catch(_){}};
+drawVoice();
+const player=new Audio();player.preload='auto';
+let playingEl=null,queue=[],onDone=null,useBlob=false;const cache={};
+const mark=el=>{if(playingEl)playingEl.classList.remove('playing');playingEl=el;if(el)el.classList.add('playing')};
+const blobUrl=async s=>{if(cache[s])return cache[s];const r=await fetch(s);if(!r.ok)throw new Error(r.status);return cache[s]=URL.createObjectURL(await r.blob())};
+const srcs=c=>{if(!c)return[];const f=c.f||c.m,m=c.m||c.f;return(voice==='m'?[m]:voice==='b'?[f,m]:[f]).map(x=>'audio/'+x)};
+let cur='';
+function start(s){cur=s;player.src=cache[s]||s;player.play().catch(()=>{})}
+player.onended=()=>{if(queue.length)start(queue.shift());else{mark(null);const f=onDone;onDone=null;f&&f()}};
+player.onerror=()=>{const s=cur;if(!s||cache[s]===player.src){queue=[];mark(null);return}useBlob=true;blobUrl(s).then(u=>{if(cur===s){player.src=u;player.play().catch(()=>mark(null))}}).catch(()=>{queue=[];mark(null)})};
+function play(c,el,done){const s=srcs(c);if(!s.length)return;try{player.pause()}catch(_){}queue=s.slice(1);onDone=done||null;mark(el||null);start(s[0])}
+const prefetch=c=>{if(useBlob)srcs(c).forEach(s=>blobUrl(s).catch(()=>{}))};
+/* ---------- synthesized accent demo ---------- */
+let ac=null;
+function tone(pitch){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac)ac=new C();if(ac.state==='suspended')ac.resume();
+ const c=ac,t=c.currentTime+.05,dur=.55,end=t+dur,base=118,o=c.createOscillator();o.type='sawtooth';const f=o.frequency;f.setValueAtTime(base,t);
+ if(pitch==='acute'){f.linearRampToValueAtTime(base,t+dur*.2);f.linearRampToValueAtTime(base*1.5,end)}else if(pitch==='circ'){f.linearRampToValueAtTime(base*1.5,t+dur*.45);f.linearRampToValueAtTime(base*.95,end)}else f.linearRampToValueAtTime(base*.97,end);
+ const env=c.createGain();env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(1,t+.03);env.gain.setValueAtTime(1,end-.05);env.gain.linearRampToValueAtTime(0,end);
+ [[750,1,90],[1250,.55,110],[2500,.3,150]].forEach(([fr,g,bw])=>{const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fr;bp.Q.value=fr/bw;const gg=c.createGain();gg.gain.value=g*3.2;o.connect(bp);bp.connect(gg);gg.connect(env)});
+ env.connect(c.destination);o.start(t);o.stop(end+.02)}
+
+/* ---------- build everything once data is in ---------- */
+function build(){
+ const byId=Object.fromEntries(D.guide.map(g=>[g.id,g]));
+ const allClips=[];const reg=c=>{allClips.push(c);return allClips.length-1};
+ const clipBtn=(c,cls)=>`<button class="clip${c.old?' old':''}${cls||''}" data-c="${reg(c)}">▶ ${c.old?'Classical Attic':`<span class="gk">${esc(c.label)}</span>`}</button>`;
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;play(allClips[+b.dataset.c],b)});
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-c]');if(b)prefetch(allClips[+b.dataset.c])},{passive:true});
+ // deck
+ const deck=$('deck');
+ deck.innerHTML=NAMES.map((n,i)=>{const g=byId[n[0]];
+  const rows=g.rows.map(r=>{const short=r.cells[0]&&r.cells[0].length<=14;const cells=short?r.cells.slice(1):r.cells;
+   const txt=cells.map(t=>{const m=t.match(/^\[([^\]]+)\]\s*(.*)$/);return m?`<p><span class="tag">${esc(m[1])}</span>${esc(m[2])}</p>`:`<p>${esc(t)}</p>`}).join('');
+   return `<div class="gr">${short?`<div class="sym gk">${esc(r.cells[0])}</div>`:''}${txt}<div class="clips">${r.clips.map(c=>clipBtn(c)).join('')}</div></div>`}).join('');
+  const notes=g.notes.length?`<details><summary>Notes from the guide</summary>${g.notes.map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:'';
+  return `<article class="slide" id="card-${i}" aria-label="${esc(n[0])}"><div class="big gk">${UP[i]}<span>${LO[i]}</span></div>
+  <div class="nm"><span>${esc(n[0])} · ${esc(n[2])}</span><span class="gk">${esc(n[1])}</span></div>${rows}${notes}</article>`}).join('');
+ const slides=[...deck.children];let cur=0;
+ const go=i=>{cur=Math.max(0,Math.min(23,i));slides[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'center',block:'nearest'})};
+ $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+ deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);$('pos').textContent=`${cur+1} of 24`;try{localStorage.setItem('attic-cur',cur)}catch(_){}}},{root:deck,threshold:[.6]});
+ slides.forEach(s=>io.observe(s));
+ let saved=0;try{saved=+localStorage.getItem('attic-cur')||0}catch(_){}
+ if(saved)requestAnimationFrame(()=>{deck.scrollLeft=slides[saved].offsetLeft-(deck.clientWidth-slides[saved].clientWidth)/2;cur=saved;$('pos').textContent=`${cur+1} of 24`});
+ // letter grid
+ $('grid').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}" aria-label="${esc(n[0])}"><span class="gk">${LO[i]}</span><small>${esc(n[0])}</small></button>`).join('');
+ $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;window.scrollTo({top:0,behavior:'smooth'});go(+b.dataset.i)};
+ // charts
+ const V=D.vowels,vl=[['ᾰ','short a',1],['ᾱ','long a',2],['ε','short e',3],['ει','long close e',4],['η','long open e',5],['ῐ','short i',6],['ῑ','long i',7],['ο','short o',8],['ου','long oo',9],['ω','long open o',10],['ῠ','short ü',11],['ῡ','long ü',12]];
+ $('vChart').innerHTML=vl.map(v=>`<button data-c="${reg(V[v[2]])}"><span class="gk">${v[0]}</span><small>${v[1]}</small></button>`).join('');
+ const C=Object.fromEntries(D.consonants.map(c=>[c.label,c]));
+ const cr=[['Labial','β','π','φ','Old Attic phi'],['Velar','γ','κ','χ',''],['Dental','δ','τ','θ','Old Attic theta']];
+ $('cChart').innerHTML='<span></span><span class="h">Voiced</span><span class="h">Plain</span><span class="h">Aspirated</span>'+cr.map(r=>`<span class="h" style="align-self:center">${r[0]}</span>`+[1,2,3].map(k=>`<button data-c="${reg(C[r[k]])}"><span class="gk">${r[k]}</span>${k===3?'<small>conventional</small>':''}</button>`).join('')).join('')
+  +'<span></span><span></span><span></span>'+cr.filter(r=>r[4]).map(r=>`<button data-c="${reg(C[r[4]])}" style="grid-column:4"><span class="gk">${r[3]}</span><small>classical</small></button>`).join('');
+ // breathings + accents
+ $('br').innerHTML=byId.breathings.rows.map(r=>`<div class="row"><div class="gk">${esc(r.cells[0])}</div><div><p style="color:var(--ink)">${esc(r.cells[1]||'')}</p><div class="btnrow" style="margin-top:6px">${r.clips.map(c=>`<button class="btn" data-c="${reg(c)}">▶ <span class="gk">${esc(c.label)}</span></button>`).join('')}</div></div><span></span></div>`).join('');
+ const M=[['ά','Acute accent','In Attic the accent was pitch: the voice rose on this syllable. Most learners simply stress it.','acute'],['ὰ','Grave accent','Replaces an acute on a final syllable when another word follows. Treat it as no rise.','flat'],['ᾶ','Circumflex','A rise then a fall in pitch, only on long vowels and diphthongs.','circ']];
+ $('mk').innerHTML=M.map(m=>`<div class="row"><div class="gk">${m[0]}</div><div><b>${m[1]}</b><p>${m[2]}</p></div><button class="pb" data-t="${m[3]}" aria-label="Play ${m[1]} (synthesized)">▶</button></div>`).join('');
+ $('mk').onclick=e=>{const b=e.target.closest('[data-t]');if(b)tone(b.dataset.t)};
+ $('mkNote').innerHTML=(byId.breathings.notes||[]).map(t=>`<p>${esc(t)}</p>`).join('')+'<p>The accent sounds above are synthesized on a long ᾱ; ancient writers put the rise at about a musical fifth.</p>';
+ $('about').textContent=D.guideNote.split(' In this (June 2015)')[0];
+ // words
+ const W=D.practice.flatMap(u=>u.words.map(w=>({...w,unit:u.unit})));
+ $('wLede').textContent=`All ${W.length} words from his Pronunciation Practice. `+D.practiceNote.split(' More details')[0];
+ const units=['all',...D.practice.map(u=>u.unit)];
+ let wu='all';const drawW=()=>{$('wUnits').innerHTML=units.map(u=>`<button data-u="${u}" aria-pressed="${u==wu}">${u==='all'?'All units':'Unit '+u}</button>`).join('');
+  $('wList').innerHTML=W.filter(w=>wu==='all'||w.unit==wu).map(w=>`<div class="wrow"><button class="pb" data-c="${reg(w)}" aria-label="Play ${esc(w.w)}">▶</button><span class="gk">${esc(w.w)}</span><span>${esc(w.g)}</span></div>`).join('')};
+ $('wUnits').onclick=e=>{const b=e.target.closest('button');if(!b)return;wu=b.dataset.u;drawW()};drawW();
+ earInit();drillInit(W);
+}
+
+/* ---------- ear trainer ---------- */
+function earInit(){
+ const V=D.vowels,C=Object.fromEntries(D.consonants.map(c=>[c.label,c])),g=Object.fromEntries(D.guide.map(x=>[x.id,x]));
+ const clip=(id,f)=>g[id].rows.flatMap(r=>r.clips).find(c=>c.f===f);
+ const W=D.practice.flatMap(u=>u.words);
+ const SETS={
+  e:{n:'ε ει η',o:[['ε','short e',V[3]],['ει','long close e',V[4]],['η','long open e',V[5]]]},
+  o:{n:'ο ου ω',o:[['ο','short o',V[8]],['ου','long oo',V[9]],['ω','long open o',V[10]]]},
+  len:{n:'Short or long',o:[['ᾰ','short a',V[1]],['ᾱ','long a',V[2]],['ῐ','short i',V[6]],['ῑ','long i',V[7]],['ῠ','short ü',V[11]],['ῡ','long ü',V[12]]]},
+  iy:{n:'ι υ ου',o:[['ῑ','i',V[7]],['ῡ','French u',V[12]],['ου','oo',V[9]]]},
+  dip:{n:'Diphthongs',o:[['αι','high',clip('alpha','aif.mp3')],['αυ','how',clip('alpha','auf.mp3')],['οι','boy',clip('omicron','oif.mp3')],['ευ','feud',clip('epsilon','euf.mp3')],['υι','ü + y',clip('upsilon','uif.mp3')]]},
+  lab:{n:'β π φ',o:[['β','voiced',C['β']],['π','plain',C['π']],['φ','aspirated',C['φ']]]},
+  vel:{n:'γ κ χ',o:[['γ','voiced',C['γ']],['κ','plain',C['κ']],['χ','aspirated',C['χ']]]},
+  den:{n:'δ τ θ',o:[['δ','voiced',C['δ']],['τ','plain',C['τ']],['θ','aspirated',C['θ']]]},
+  cls:{n:'Classical or later',o:[['θ','later, as in thin',C['θ']],['θ','classical, t + breath',C['Old Attic theta']],['φ','later, as in foot',C['φ']],['φ','classical, p + breath',C['Old Attic phi']]]},
+  word:{n:'Which word?',words:true},
+  acc:{n:'Accents',o:[['ᾱ','no rise',null,'flat'],['ά','acute, rise',null,'acute'],['ᾶ','circumflex, rise-fall',null,'circ']]}
+ };
+ let set='e',opts=[],tgt=0,done=false,right=0,tot=0,streak=0,best=0;
+ try{best=JSON.parse(localStorage.getItem('attic-ear')||'{}').best||0}catch(_){}
+ const pl=o=>o[3]?tone(o[3]):play(o[2]);
+ const drawSets=()=>{$('sets').innerHTML=Object.entries(SETS).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===set}">${esc(v.n)}</button>`).join('')};
+ const newQ=()=>{const S=SETS[set];
+  if(S.words){const pool=[...W].sort(()=>Math.random()-.5).slice(0,4);opts=pool.map(w=>[w.w,w.g,w])}
+  else opts=S.o.length>4?[...S.o].sort(()=>Math.random()-.5).slice(0,4):S.o;
+  let t;do{t=Math.floor(Math.random()*opts.length)}while(opts.length>1&&t===tgt&&Math.random()<.5);tgt=t;done=false;$('earFb').textContent='';$('earFb').className='fb';
+  $('earQ').textContent=S.words?'Which word did he say?':'Which one is it?';
+  $('earOpts').innerHTML=opts.map((o,i)=>`<button data-i="${i}"><span class="gk">${esc(o[0])}</span><small>${esc(o[1])}</small></button>`).join('')};
+ const score=()=>{$('earScore').textContent=`${right} right of ${tot}`;$('earBest').textContent=`Best streak ${best}`};
+ $('sets').onclick=e=>{const b=e.target.closest('button');if(!b)return;set=b.dataset.k;drawSets();newQ()};
+ $('earPlay').onclick=()=>pl(opts[tgt]);
+ $('earNext').onclick=()=>{newQ();pl(opts[tgt])};
+ $('earOpts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+  if(done){pl(opts[i]);return}
+  done=true;tot++;const ok=i===tgt;
+  if(ok){right++;streak++;best=Math.max(best,streak);$('earFb').textContent='Right. Tap any option to compare.';$('earFb').className='fb ok'}
+  else{streak=0;$('earFb').textContent=`It was ${opts[tgt][0]} (${opts[tgt][1]}). Tap the options to compare.`;$('earFb').className='fb no'}
+  $('earOpts').children[tgt].classList.add('right');if(!ok)b.classList.add('wrong');
+  try{localStorage.setItem('attic-ear',JSON.stringify({best}))}catch(_){}score()};
+ drawSets();newQ();score();
+}
+
+/* ---------- speaking drill ---------- */
+function drillInit(W){
+ let st={};try{st=JSON.parse(localStorage.getItem('attic-drill2')||'{}')}catch(_){}
+ let unit='all',di=-1,mine=null,rec=null,chunks=[],stream=null;
+ const units=['all',...D.practice.map(u=>u.unit)];
+ const pool=()=>W.map((w,i)=>i).filter(i=>unit==='all'||W[i].unit==unit);
+ const key=i=>W[i].unit+':'+W[i].w;
+ const pick=()=>{let bi=-1,bv=Infinity;for(const i of pool()){const s=st[key(i)]||{due:0,b:0};const v=s.due+Math.random()*1e3;if(i!==di&&v<bv){bv=v;bi=i}}return bi<0?pool()[0]:bi};
+ const cnt=()=>{const p=pool();$('dCount').textContent=`${p.filter(i=>(st[key(i)]||{}).b>=2).length} of ${p.length} words solid`};
+ const setMine=url=>{if(mine)try{URL.revokeObjectURL(mine)}catch(_){}mine=url;$('dMe').disabled=$('dAB').disabled=!url};
+ const show=()=>{const w=W[di];$('dWord').textContent=w.w;$('dGloss').textContent=`${w.g} · Unit ${w.unit}`;setMine(null);$('dStat').textContent='';clearWave();cnt()};
+ const drawU=()=>{$('dUnits').innerHTML=units.map(u=>`<button data-u="${u}" aria-pressed="${u==unit}">${u==='all'?'All units':'Unit '+u}</button>`).join('')};
+ $('dUnits').onclick=e=>{const b=e.target.closest('button');if(!b)return;unit=b.dataset.u;drawU();di=pick();show()};
+ $('dHear').onclick=()=>play(W[di],$('dHear'));
+ const me=new Audio();
+ $('dMe').onclick=()=>{if(!mine)return;try{player.pause()}catch(_){}me.src=mine;me.play().catch(()=>{})};
+ $('dAB').onclick=()=>{if(!mine)return;const v=voice;if(v==='b')voice='f';play(W[di],$('dAB'),()=>{setTimeout(()=>{me.src=mine;me.play().catch(()=>{})},250)});voice=v};
+ // waveform of the recording
+ const cv=$('dWave');
+ function clearWave(){cv.hidden=true;const x=cv.getContext('2d');cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio;x.clearRect(0,0,cv.width,cv.height)}
+ async function drawWave(blob){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac)ac=new C();const buf=await ac.decodeAudioData(await blob.arrayBuffer());
+  const d=buf.getChannelData(0),x=cv.getContext('2d');clearWave();cv.hidden=false;cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio;const W2=cv.width,H=cv.height,step=Math.max(1,Math.floor(d.length/W2));
+  x.fillStyle=getComputedStyle(document.body).getPropertyValue('--clay')||'#c4552d';
+  for(let i=0;i<W2;i++){let m=0;for(let j=0;j<step;j++){const v=Math.abs(d[i*step+j]||0);if(v>m)m=v}const h=Math.max(1,m*H);x.fillRect(i,(H-h)/2,1,h)}
+  $('dStat').textContent=`Your take: ${buf.duration.toFixed(1)} s`}catch(_){}}
+ const gotBlob=b=>{setMine(URL.createObjectURL(b));drawWave(b);me.src=mine;me.play().catch(()=>{})};
+ $('dFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)gotBlob(f);e.target.value=''};
+ const canMic=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+ $('dRec').onclick=async()=>{
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  if(!canMic){$('dFile').click();return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){$('dStat').textContent='Microphone not available here, so pick or record an audio file instead.';$('dFile').click();return}
+  chunks=[];rec=new MediaRecorder(stream);
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());$('dRec').classList.remove('on');$('dRec').textContent='● Record me';gotBlob(new Blob(chunks,{type:rec.mimeType||'audio/webm'}))};
+  rec.start();$('dRec').classList.add('on');$('dRec').textContent='■ Stop';$('dStat').textContent='Recording… tap Stop when done.';
+  setTimeout(()=>{if(rec&&rec.state==='recording')rec.stop()},6000)};
+ const grade=ok=>{const k=key(di),s=st[k]||{due:0,b:0};s.b=ok?s.b+1:0;s.due=Date.now()+(ok?[6e4,6e5,36e5,864e5,3456e5][Math.min(s.b,4)]:0);st[k]=s;try{localStorage.setItem('attic-drill2',JSON.stringify(st))}catch(_){}di=pick();show()};
+ $('dGot').onclick=()=>grade(true);$('dAgain').onclick=()=>grade(false);
+ $('dReset').onclick=()=>{st={};try{localStorage.removeItem('attic-drill2')}catch(_){}cnt()};
+ drawU();di=pick();show();
+}
+
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;build()}).catch(()=>{$('deck').innerHTML='<div id="loading">The recordings could not load. Check your connection and reload.</div>'});
+}
+</script>
+</body>
+</html>
