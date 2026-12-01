@@ -89,6 +89,20 @@ h2{font:600 24px/1.15 "Noto Serif",serif;margin:0 0 6px}
 .drill .btnrow{justify-content:center}
 .drill .stat{text-align:center;color:var(--mute);font-size:14px;min-height:1.4em;margin:8px 0 0}
 .wave{display:block;width:100%;height:48px;margin-top:8px}
+[hidden]{display:none!important}
+/* write */
+.wpad{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--card);touch-action:none;overflow:hidden}
+.wpad canvas{display:block;width:100%;height:min(62vw,320px);cursor:crosshair}
+.wpad.ok{box-shadow:inset 0 0 0 3px var(--ok)}.wpad.no{box-shadow:inset 0 0 0 3px var(--bad)}
+.whead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.whead .tgt{font:600 22px/1.2 "Noto Serif",serif}
+.whead .prog{color:var(--mute);font-size:14px}
+.wtrack{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 0}
+.wtrack span{width:26px;height:30px;border-radius:6px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mute)}
+.wtrack span.done{background:var(--clay);border-color:var(--clay);color:#1b1714}
+.wtrack span.now{border-color:var(--clay);box-shadow:inset 0 0 0 1px var(--clay)}
+.wmsg{min-height:1.6em;font-weight:600;margin:10px 0 6px}
+.wmsg.ok{color:var(--ok)}.wmsg.no{color:var(--bad)}
 /* lists */
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 20px}
 .wrow{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0}
@@ -128,7 +142,7 @@ footer a,.lede a{color:inherit}
   <div class="deck" id="deck" tabindex="0"><div id="loading">Loading the recordings…</div></div>
   <div class="ctl"><button id="prev" aria-label="Previous letter">‹</button><output id="pos">1 of 24</output><button id="next" aria-label="Next letter">›</button></div>
 </div>
-<nav aria-label="Sections"><a href="#listen">Listen</a><a href="#speak">Speak</a><a href="#words">Words</a><a href="#charts">Sound charts</a><a href="#letters">Letters</a><a href="#marks">Breathings and accents</a></nav>
+<nav aria-label="Sections"><a href="#listen">Listen</a><a href="#speak">Speak</a><a href="#write">Write</a><a href="#words">Words</a><a href="#charts">Sound charts</a><a href="#letters">Letters</a><a href="#marks">Breathings and accents</a></nav>
 
 <section class="band" id="listen">
   <h2>Train your ear</h2>
@@ -166,6 +180,24 @@ footer a,.lede a{color:inherit}
     </div>
     <div class="score"><span id="dCount"></span><button class="btn" id="dReset" style="min-height:36px;padding:4px 12px;font-size:13px">Reset progress</button></div>
   </div>
+</section>
+
+<section class="band" id="write">
+  <h2>Write the alphabet</h2>
+  <p class="lede">Write each letter in order with your finger, then tap Check. Get it right and you hear its sound and an example word in his recordings; get it wrong and you start again at alpha.</p>
+  <div class="chips" id="wCase"><button data-c="lo" aria-pressed="true">Lowercase</button><button data-c="up" aria-pressed="false">Capitals</button></div>
+  <div class="whead"><span class="tgt" id="wTgt"></span><span class="prog" id="wProg"></span></div>
+  <div class="wpad" id="wPad"><canvas id="wCan" aria-label="Writing box: draw the letter here"></canvas></div>
+  <div class="wmsg" id="wMsg" aria-live="polite"></div>
+  <div class="btnrow">
+    <button class="btn pri" id="wCheck">Check</button>
+    <button class="btn" id="wUndo">Undo stroke</button>
+    <button class="btn" id="wClear">Clear</button>
+    <button class="btn" id="wHint" aria-pressed="false">Show model</button>
+    <button class="btn" id="wLearn" hidden>Mine was right, learn it</button>
+  </div>
+  <div class="wtrack" id="wTrack" aria-hidden="true"></div>
+  <div class="score"><span id="wBest"></span><button class="btn" id="wForget" style="min-height:36px;padding:4px 12px;font-size:13px">Forget my handwriting</button></div>
 </section>
 
 <section class="band" id="words">
@@ -223,6 +255,7 @@ let cur='';
 function start(s){cur=s;player.src=cache[s]||s;player.play().catch(()=>{})}
 player.onended=()=>{if(queue.length)start(queue.shift());else{mark(null);const f=onDone;onDone=null;f&&f()}};
 player.onerror=()=>{const s=cur;if(!s||cache[s]===player.src){queue=[];mark(null);return}useBlob=true;blobUrl(s).then(u=>{if(cur===s){player.src=u;player.play().catch(()=>mark(null))}}).catch(()=>{queue=[];mark(null)})};
+function playMany(cs,el){const s=cs.flatMap(srcs);if(!s.length)return;try{player.pause()}catch(_){}queue=s.slice(1);onDone=null;mark(el||null);start(s[0])}
 function play(c,el,done){const s=srcs(c);if(!s.length)return;try{player.pause()}catch(_){}queue=s.slice(1);onDone=done||null;mark(el||null);start(s[0])}
 const prefetch=c=>{if(useBlob)srcs(c).forEach(s=>blobUrl(s).catch(()=>{}))};
 /* ---------- synthesized accent demo ---------- */
@@ -282,7 +315,90 @@ function build(){
  let wu='all';const drawW=()=>{$('wUnits').innerHTML=units.map(u=>`<button data-u="${u}" aria-pressed="${u==wu}">${u==='all'?'All units':'Unit '+u}</button>`).join('');
   $('wList').innerHTML=W.filter(w=>wu==='all'||w.unit==wu).map(w=>`<div class="wrow"><button class="pb" data-c="${reg(w)}" aria-label="Play ${esc(w.w)}">▶</button><span class="gk">${esc(w.w)}</span><span>${esc(w.g)}</span></div>`).join('')};
  $('wUnits').onclick=e=>{const b=e.target.closest('button');if(!b)return;wu=b.dataset.u;drawW()};drawW();
- earInit();drillInit(W);
+ earInit();drillInit(W);writeInit();
+}
+
+/* ---------- write the alphabet ---------- */
+function writeInit(){
+ const NM=NAMES.map(n=>n[0]),G=32,HI=128;
+ const ASC={'β':1,'δ':1,'ζ':1,'θ':1,'λ':1,'ξ':1,'φ':-1,'ψ':-1},DES={'β':1,'γ':1,'ζ':1,'η':1,'μ':1,'ξ':1,'ρ':1,'φ':1,'χ':1,'ψ':1};
+ const byId=Object.fromEntries(D.guide.map(g=>[g.id,g]));
+ const can=$('wCan'),pad=$('wPad'),cx=can.getContext('2d');
+ let mode='lo',idx=0,strokes=[],pen=null,hint=false,TPL=null,lastBits=null,lastMiss=-1,best={lo:0,up:0};
+ let mine={lo:{},up:{}};
+ try{mine=JSON.parse(localStorage.getItem('attic-hw-mine')||'null')||mine}catch(_){}
+ try{best=JSON.parse(localStorage.getItem('attic-hw-best')||'null')||best}catch(_){}
+ const saveMine=()=>{try{localStorage.setItem('attic-hw-mine',JSON.stringify(mine))}catch(_){}};
+ const letters=()=>mode==='lo'?LO:UP;
+ const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+ const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+ let geo={};
+ function draw(){const r=can.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;can.width=r.width*d;can.height=r.height*d;cx.setTransform(d,0,0,d,0,0);
+  const W=r.width,H=r.height;geo={W,H,top:H*.16,mid:H*.40,base:H*.70,desc:H*.90};
+  cx.lineWidth=1;cx.strokeStyle=css('--line');cx.setLineDash([]);
+  [geo.top,geo.base,geo.desc].forEach(y=>{cx.beginPath();cx.moveTo(10,y);cx.lineTo(W-10,y);cx.stroke()});
+  cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(10,geo.mid);cx.lineTo(W-10,geo.mid);cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle=css('--clay');cx.globalAlpha=.35;cx.lineWidth=2;cx.beginPath();cx.moveTo(10,geo.base);cx.lineTo(W-10,geo.base);cx.stroke();cx.globalAlpha=1;
+  if(hint){const ch=letters()[idx],fs=mode==='lo'?(geo.base-geo.mid)/.5:(geo.base-geo.top)/.7;cx.font=`${fs}px "GFS Didot","Noto Serif",serif`;cx.textAlign='center';cx.fillStyle=css('--line');cx.fillText(ch,W/2,geo.base)}
+  cx.strokeStyle=css('--ink');cx.lineWidth=5;cx.lineCap='round';cx.lineJoin='round';
+  for(const s of strokes){cx.beginPath();s.forEach((p,k)=>k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(s.length===1)cx.lineTo(s[0][0]+.1,s[0][1]);cx.stroke()}}
+ const pt=e=>{const r=can.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ can.addEventListener('pointerdown',e=>{e.preventDefault();try{can.setPointerCapture(e.pointerId)}catch(_){}pen=[pt(e)];strokes.push(pen);clearState();draw()});
+ can.addEventListener('pointermove',e=>{if(!pen)return;e.preventDefault();pen.push(pt(e));draw()});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>can.addEventListener(t,()=>pen=null));
+ const clearState=()=>{pad.classList.remove('ok','no')};
+ // --- shape processing ---
+ function bitsFromStrokes(){const pts=strokes.flat();if(pts.length<2)return null;
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const[x,y]of pts){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  const w=Math.max(x1-x0,1),h=Math.max(y1-y0,1),sc=(HI-16)/Math.max(w,h),ox=(HI-w*sc)/2,oy=(HI-h*sc)/2;
+  const oc=document.createElement('canvas');oc.width=oc.height=HI;const o=oc.getContext('2d');o.strokeStyle='#000';o.lineWidth=3;o.lineCap='round';o.lineJoin='round';
+  for(const s of strokes){o.beginPath();s.forEach((p,k)=>{const X=ox+(p[0]-x0)*sc,Y=oy+(p[1]-y0)*sc;k?o.lineTo(X,Y):o.moveTo(X,Y)});if(s.length===1)o.lineTo(ox+(s[0][0]-x0)*sc+.5,oy+(s[0][1]-y0)*sc);o.stroke()}
+  const px=o.getImageData(0,0,HI,HI).data,b=new Uint8Array(G*G),k=HI/G;
+  for(let y=0;y<HI;y++)for(let x=0;x<HI;x++)if(px[(y*HI+x)*4+3]>60)b[((y/k)|0)*G+((x/k)|0)]=1;
+  return {b,top:y0,bot:y1}}
+ function dtOf(b){const ink=[];for(let i=0;i<G*G;i++)if(b[i])ink.push([i%G,(i/G)|0]);const d=new Float32Array(G*G);
+  for(let i=0;i<G*G;i++){const x=i%G,y=(i/G)|0;let m=1e9;for(const[a,c]of ink){const q=(a-x)*(a-x)+(c-y)*(c-y);if(q<m)m=q}d[i]=ink.length?Math.sqrt(m):G}
+  return d}
+ const tpl=(b)=>({b,d:dtOf(b)});
+ function unpack(s){const r=atob(s),b=new Uint8Array(G*G);for(let i=0;i<G*G;i++)b[i]=(r.charCodeAt(i>>3)>>(7-(i&7)))&1;return b}
+ function cham(u,t){let a=0,na=0,c=0,nc=0;for(let i=0;i<G*G;i++){if(u.b[i]){a+=t.d[i];na++}if(t.b[i]){c+=u.d[i];nc++}}return na&&nc?a/na+c/nc:99}
+ async function load(){if(TPL)return TPL;const r=await fetch('templates.json');const j=await r.json();TPL={lo:{},up:{}};
+  for(const cs of['lo','up'])for(const ch in j[cs])TPL[cs][ch]=j[cs][ch].map(s=>tpl(unpack(s)));return TPL}
+ function zonesPenalty(ch,u){if(mode!=='lo'||window.__hwNoZone)return 1;const xh=geo.base-geo.mid;let p=1;
+  const asc=u.top<geo.mid-xh*.45,des=u.bot>geo.base+xh*.35;
+  if(ASC[ch]!==-1&&!!ASC[ch]!==asc)p*=1.12;if(!!DES[ch]!==des)p*=1.12;return p}
+ // --- flow ---
+ const track=$('wTrack');
+ function render(){const L=letters();$('wTgt').textContent=`Write ${NM[idx]}`;$('wProg').textContent=`${idx+1} of 24`;
+  track.innerHTML=[...L].map((c,i)=>`<span class="${i<idx?'done':i===idx?'now':''}">${i<idx?c:''}</span>`).join('');
+  $('wBest').textContent=`Best run: ${best[mode]} of 24`;$('wHint').setAttribute('aria-pressed',hint);$('wHint').textContent=hint?'Hide model':'Show model';draw()}
+ function msg(t,c){$('wMsg').textContent=t;$('wMsg').className='wmsg'+(c?' '+c:'')}
+ const sounds=i=>{const g=byId[NAMES[i][0]];const r=g&&g.rows[0];if(!r)return[];const cl=r.clips.filter(c=>!c.old);return cl.slice(0,2)};
+ function advance(i){const L=letters();playMany(sounds(i));
+  if(i+1>best[mode]){best[mode]=i+1;try{localStorage.setItem('attic-hw-best',JSON.stringify(best))}catch(_){}}
+  if(i===23){msg(`All 24 correct. ${L} Starting again at alpha.`,'ok');idx=0}else{msg(`Yes, ${L[i]} (${NM[i]}).`,'ok');idx=i+1}
+  strokes=[];pad.classList.remove('no');pad.classList.add('ok');render()}
+ $('wCheck').onclick=async()=>{const u0=bitsFromStrokes();if(!u0){msg('Write the letter in the box first.','no');return}
+  $('wCheck').disabled=true;try{await load()}catch(_){msg('The letter shapes could not load. Check your connection.','no');$('wCheck').disabled=false;return}$('wCheck').disabled=false;
+  const L=letters(),want=L[idx],u={b:u0.b,d:dtOf(u0.b)};const sc={};
+  for(const ch of L){const pool=TPL[mode][ch].concat((mine[mode][ch]||[]).map(s=>tpl(unpack(s))));let m=99;for(const t of pool){const v=cham(u,t);if(v<m)m=v}sc[ch]=m*zonesPenalty(ch,u0)}
+  const got=Object.keys(sc).reduce((a,b)=>sc[a]<=sc[b]?a:b);
+  $('wLearn').hidden=true;
+  if(sc[want]<=sc[got]*1.10)advance(idx);
+  else{lastBits=u0.b;lastMiss=idx;pad.classList.add('no');msg(`That looked like ${got}, not ${want}. Back to alpha.`,'no');idx=0;strokes=[];hint=false;
+   $('wLearn').hidden=false;$('wLearn').textContent=`Mine was a right ${want}, learn it`;render()}};
+ $('wLearn').onclick=()=>{if(lastMiss<0||!lastBits)return;const L=letters(),ch=L[lastMiss];
+  let bin='';for(let i=0;i<G*G;i+=8){let v=0;for(let k=0;k<8;k++)v=(v<<1)|lastBits[i+k];bin+=String.fromCharCode(v)}
+  (mine[mode][ch]=mine[mode][ch]||[]).push(btoa(bin));if(mine[mode][ch].length>6)mine[mode][ch].shift();saveMine();
+  $('wLearn').hidden=true;const i=lastMiss;lastMiss=-1;advance(i);msg(`Learned your ${ch}. Carry on.`,'ok')};
+ $('wUndo').onclick=()=>{strokes.pop();clearState();draw()};
+ $('wClear').onclick=()=>{strokes=[];clearState();draw()};
+ $('wHint').onclick=()=>{hint=!hint;render()};
+ $('wForget').onclick=()=>{mine={lo:{},up:{}};saveMine();msg('Forgot your handwriting samples.','')};
+ $('wCase').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.c;[...$('wCase').children].forEach(x=>x.setAttribute('aria-pressed',x===b));idx=0;strokes=[];$('wLearn').hidden=true;msg('','');render()};
+ new ResizeObserver(draw).observe(can);
+ window.__hw={setStrokes:s=>{strokes=s;draw()},setIdx:i=>{idx=i;render()},state:()=>({idx,mode})};
+ render();
 }
 
 /* ---------- ear trainer ---------- */

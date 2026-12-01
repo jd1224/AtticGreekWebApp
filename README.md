@@ -8,6 +8,7 @@ A mobile-first web app for learning restored Attic Greek pronunciation with Dona
 - **Female, male or both voices** for every clip
 - **Ear trainer**: vowel contrasts (ε ει η, ο ου ω), short and long vowels, diphthongs, voiced, plain and aspirated stops, classical against later θ and φ, a word-recognition quiz, and synthesized accent pitch shapes
 - **Speaking drill**: hear his recording, record yourself with the microphone, then play his version and yours back to back. Words you miss come back sooner
+- **Write the alphabet**: write each letter in order with your finger in one box. It checks your shape against Greek letterforms (and your own saved samples) on the phone; a right letter plays its sound and an example word, a wrong one sends you back to alpha. "Mine was right, learn it" teaches it your handwriting
 - **All 113 practice words** from Units 3 to 8, with glosses
 - **Vowel and consonant charts**
 
@@ -30,7 +31,9 @@ Microphone recording needs the page served over https (GitHub Pages is). Where t
 - `index.html`: the whole app
 - `data.json`: letters, clips, notes and practice words, extracted from the AtticGreek.org pages
 - `audio/`: 324 MP3 recordings (each sound in a female `…f.mp3` and male `…m.mp3` voice)
+- `templates.json`: letter-shape templates (thin outlines of each letter in 15 Greek fonts) used by the writing check
 - `tools/extract.py`: the script that built `data.json` from the saved AtticGreek.org pages
+- `tools/build_templates.py`: the script that built `templates.json`
 
 ## Credits and licensing
 
