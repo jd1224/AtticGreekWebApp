@@ -103,6 +103,16 @@ h2{font:600 24px/1.15 "Noto Serif",serif;margin:0 0 6px}
 .wtrack span.now{border-color:var(--clay);box-shadow:inset 0 0 0 1px var(--clay)}
 .wmsg{min-height:1.6em;font-weight:600;margin:10px 0 6px}
 .wmsg.ok{color:var(--ok)}.wmsg.no{color:var(--bad)}
+/* write full screen */
+body.wfull{overflow:hidden}
+body.wfull #write{position:fixed;inset:0;z-index:50;max-width:none;margin:0;background:var(--bg);display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom))}
+body.wfull #write>h2,body.wfull #write>.lede,body.wfull #write>.score,body.wfull #wCase{display:none}
+body.wfull .wpad{flex:1;min-height:0}
+body.wfull .wpad canvas{height:100%}
+body.wfull .whead{margin-bottom:6px}
+body.wfull .wmsg{margin:6px 0 4px}
+body.wfull .wtrack{margin-top:6px}
+body.wfull .wtrack span{width:20px;height:24px;font-size:14px}
 /* lists */
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 20px}
 .wrow{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0}
@@ -186,7 +196,7 @@ footer a,.lede a{color:inherit}
   <h2>Write the alphabet</h2>
   <p class="lede">Write each letter in order with your finger, then tap Check. Get it right and you hear its sound and an example word in his recordings; get it wrong and you start again at alpha.</p>
   <div class="chips" id="wCase"><button data-c="lo" aria-pressed="true">Lowercase</button><button data-c="up" aria-pressed="false">Capitals</button></div>
-  <div class="whead"><span class="tgt" id="wTgt"></span><span class="prog" id="wProg"></span></div>
+  <div class="whead"><span class="tgt" id="wTgt"></span><span class="prog" id="wProg"></span><button class="btn" id="wFull" style="min-height:40px;padding:6px 14px">⤢ Full screen</button></div>
   <div class="wpad" id="wPad"><canvas id="wCan" aria-label="Writing box: draw the letter here"></canvas></div>
   <div class="wmsg" id="wMsg" aria-live="polite"></div>
   <div class="btnrow">
@@ -396,6 +406,13 @@ function writeInit(){
  $('wHint').onclick=()=>{hint=!hint;render()};
  $('wForget').onclick=()=>{mine={lo:{},up:{}};saveMine();msg('Forgot your handwriting samples.','')};
  $('wCase').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.c;[...$('wCase').children].forEach(x=>x.setAttribute('aria-pressed',x===b));idx=0;strokes=[];$('wLearn').hidden=true;msg('','');render()};
+ $('wFull').onclick=()=>{const on=!document.body.classList.contains('wfull');document.body.classList.toggle('wfull',on);
+  $('wFull').textContent=on?'✕ Exit full screen':'⤢ Full screen';
+  try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+   else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}
+  requestAnimationFrame(draw)};
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('wfull')){document.body.classList.remove('wfull');$('wFull').textContent='⤢ Full screen';requestAnimationFrame(draw)}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('wfull'))$('wFull').click()});
  new ResizeObserver(draw).observe(can);
  window.__hw={setStrokes:s=>{strokes=s;draw()},setIdx:i=>{idx=i;render()},state:()=>({idx,mode})};
  render();
